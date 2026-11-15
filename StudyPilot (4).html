@@ -1,0 +1,1638 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>StudyPilot</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&display=swap">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script src="https://cdn.jsdelivr.net/npm/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+<style>
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+
+
+
+
+
+:root {
+  color-scheme: light;
+  --page: #f3f7f6;
+  --surface: #ffffff;
+  --surface-alt: #f8fbfa;
+  --ink: #102b32;
+  --muted: #667b80;
+  --line: #e2ebea;
+  --line-strong: #cbdad7;
+  --pilot: #21b6a8;
+  --pilot-strong: #168f85;
+  --pilot-surface: #e3f6f3;
+  --shadow-soft: 0 16px 48px rgba(28, 66, 66, 0.075);
+  --shadow-card: 0 5px 22px rgba(22, 55, 60, 0.045);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #0c181c;
+  --surface: #142428;
+  --surface-alt: #192d31;
+  --ink: #ebf5f2;
+  --muted: #9ab0af;
+  --line: #2b4143;
+  --line-strong: #40575a;
+  --pilot: #3bc7b8;
+  --pilot-strong: #56d3c5;
+  --pilot-surface: #173d3c;
+  --shadow-soft: 0 18px 50px rgba(0, 0, 0, 0.25);
+  --shadow-card: 0 7px 26px rgba(0, 0, 0, 0.12);
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; background: var(--page); }
+body {
+  min-height: 100vh;
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font-family: "Inter Variable", Inter, system-ui, sans-serif;
+  font-feature-settings: "cv11", "ss01";
+  -webkit-font-smoothing: antialiased;
+}
+button, input, select, textarea { font: inherit; }
+button, a { -webkit-tap-highlight-color: transparent; }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 3px solid rgba(33, 182, 168, 0.55);
+  outline-offset: 3px;
+}
+::selection { color: #092d2b; background: rgba(33, 182, 168, .25); }
+
+.font-display { font-family: "Manrope Variable", Manrope, system-ui, sans-serif; }
+.card {
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+}
+.card-raised { box-shadow: var(--shadow-soft); }
+.panel-subtle { background: var(--surface-alt); border: 1px solid var(--line); border-radius: 16px; }
+.eyebrow { color: var(--muted); font-size: 11px; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; }
+.label { color: var(--muted); font-size: 13px; font-weight: 600; }
+.field {
+  width: 100%; min-height: 46px; border: 1px solid var(--line-strong); border-radius: 12px;
+  background: var(--surface); color: var(--ink); padding: 0 13px; transition: border-color .16s ease, box-shadow .16s ease;
+}
+.field:focus { border-color: var(--pilot); box-shadow: 0 0 0 3px rgba(33, 182, 168, .12); outline: 0; }
+.btn-primary {
+  display: inline-flex; min-height: 45px; align-items: center; justify-content: center; gap: 9px;
+  border: 1px solid transparent; border-radius: 12px; background: var(--pilot); color: #082f2c;
+  padding: 0 17px; font-size: 14px; font-weight: 750; text-decoration: none; cursor: pointer;
+  transition: transform .16s ease, background .16s ease, box-shadow .16s ease; box-shadow: 0 5px 14px rgba(33,182,168,.18);
+}
+.btn-primary:hover { background: #39c4b4; transform: translateY(-1px); box-shadow: 0 8px 20px rgba(33,182,168,.24); }
+.btn-secondary {
+  display: inline-flex; min-height: 42px; align-items: center; justify-content: center; gap: 8px;
+  border: 1px solid var(--line-strong); border-radius: 11px; background: var(--surface); color: var(--ink);
+  padding: 0 14px; font-size: 13px; font-weight: 650; text-decoration: none; cursor: pointer; transition: background .16s ease,border-color .16s ease;
+}
+.btn-secondary:hover { background: var(--surface-alt); border-color: var(--pilot); }
+.btn-ghost { display:inline-flex; align-items:center; justify-content:center; gap:8px; border:0; border-radius:10px; background:transparent; color:var(--muted); padding:9px 11px; cursor:pointer; text-decoration:none; transition:background .16s ease,color .16s ease; }
+.btn-ghost:hover { background:var(--surface-alt); color:var(--ink); }
+.pill { display:inline-flex; align-items:center; gap:6px; border-radius:999px; padding:5px 10px; font-size:11px; line-height:1.2; font-weight:700; }
+.pill-mint { background:var(--pilot-surface); color:var(--pilot-strong); }
+.pill-amber { background:rgba(242,173,75,.17); color:#a66b10; }
+:root[data-theme="dark"] .pill-amber { color:#f3c26e; }
+.pill-coral { background:rgba(217,116,88,.15); color:#b75942; }
+.pill-neutral { background:var(--surface-alt); color:var(--muted); border:1px solid var(--line); }
+.stat-num { font-variant-numeric:tabular-nums; letter-spacing:-.045em; }
+.soft-divider { height:1px; background:var(--line); }
+
+.app-shell { min-height:100vh; background:var(--page); }
+.sidebar { position:fixed; inset:0 auto 0 0; z-index:30; display:flex; width:242px; flex-direction:column; border-right:1px solid var(--line); background:var(--surface); padding:21px 15px 17px; }
+.main-shell { min-height:100vh; margin-left:242px; }
+.topbar { position:sticky; top:0; z-index:20; display:flex; min-height:72px; align-items:center; justify-content:space-between; border-bottom:1px solid var(--line); background:color-mix(in srgb, var(--page) 91%, transparent); padding:0 32px; backdrop-filter:blur(14px); }
+.page-content { width:min(1420px,100%); margin:0 auto; padding:30px 32px 46px; }
+.nav-item { display:flex; min-height:43px; align-items:center; gap:11px; border-radius:11px; color:var(--muted); padding:0 12px; font-size:13px; font-weight:620; text-decoration:none; transition:background .15s ease,color .15s ease; }
+.nav-item:hover { background:var(--surface-alt); color:var(--ink); }
+.nav-item-active { background:var(--pilot-surface); color:var(--pilot-strong); font-weight:750; }
+.mobile-nav { display:none; }
+.progress-track { height:7px; overflow:hidden; border-radius:999px; background:var(--line); }
+.progress-fill { height:100%; border-radius:inherit; background:linear-gradient(90deg,#21b6a8,#56d2a8); transition:width .4s ease; }
+
+@keyframes slide-up { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
+.animate-enter { animation:slide-up .28s ease both; }
+
+:root{--accent:#21b6a8;--accent-strong:#168b80;--accent-soft:#e5f6f2;--hero:#143a3e}
+input,select,textarea{color:var(--ink)}
+input::placeholder{color:var(--muted)}
+[class~="bg-[#21b6a8]"],[class~="bg-[#52c9b3]"]{background-color:var(--accent)!important}
+[class~="accent-[#15998e]"]{accent-color:var(--accent)!important}
+[class~="bg-[#143a3e]"]{background-color:var(--hero)!important}
+[class~="bg-[#e5f5f1]"],[class~="bg-[#e5f6f2]"],[class~="bg-[#e6f5f1]"],[class~="bg-[#eaf7f3]"],[class~="bg-[#edf7f4]"]{background-color:var(--accent-soft)!important}
+[class~="text-[#137d75]"],[class~="text-[#147c73]"],[class~="text-[#147d74]"],[class~="text-[#14877e]"],[class~="text-[#168b80]"],[class~="text-[#168e84]"],[class~="text-[#168f85]"],[class~="text-[#177d74]"],[class~="text-[#17877e]"],[class~="text-[#178c81]"],[class~="text-[#198b80]"],[class~="text-[#1ba293]"],[class~="text-[#24776f]"],[class~="text-[#34746d]"]{color:var(--accent-strong)!important}
+[class~="text-[#64d2bb]"],[class~="text-[#7edac6]"]{color:color-mix(in srgb,var(--accent) 65%,#fff)!important}
+[class~="hover:border-[#b9dcd4]"]{}
+:root[data-theme=dark] [class~="bg-white"]{background-color:var(--surface)!important}
+:root[data-theme=dark] [class~="bg-white/95"]{background-color:rgba(20,36,40,.95)!important}
+:root[data-theme=dark] [class~="bg-[#f3f7f6]"]{background-color:var(--page)!important}
+:root[data-theme=dark] [class~="bg-[#f7faf9]"],:root[data-theme=dark] [class~="bg-[#f3f8f6]"],:root[data-theme=dark] [class~="bg-slate-50"]{background-color:var(--surface-alt)!important}
+:root[data-theme=dark] [class~="bg-slate-100"],:root[data-theme=dark] [class~="bg-slate-200"]{background-color:var(--line)!important}
+:root[data-theme=dark] [class~="hover:bg-[#f8fbfa]"]:hover,:root[data-theme=dark] [class~="hover:bg-slate-50"]:hover{background-color:var(--surface-alt)!important}
+:root[data-theme=dark] [class~="bg-amber-50"]{background-color:rgba(242,173,75,.16)!important}
+:root[data-theme=dark] [class~="text-amber-700"],:root[data-theme=dark] [class~="text-amber-800"]{color:#f3c26e!important}
+:root[data-theme=dark] [class~="border-[#cbdad7]"],:root[data-theme=dark] [class~="border-[#d7e5e2]"],:root[data-theme=dark] [class~="border-[#dce9e5]"],:root[data-theme=dark] [class~="border-[#dfe9e6]"],:root[data-theme=dark] [class~="border-[#e1ebe8]"],:root[data-theme=dark] [class~="border-[#e6eeeb]"],:root[data-theme=dark] [class~="border-[#e7efec]"],:root[data-theme=dark] [class~="border-[#edf2f0]"],:root[data-theme=dark] [class~="border-slate-200"]{border-color:var(--line)!important}
+:root[data-theme=dark] [class~="text-[#12383c]"],:root[data-theme=dark] [class~="text-[#17373c]"],:root[data-theme=dark] [class~="text-[#193b40]"],:root[data-theme=dark] [class~="text-[#1b3c40]"],:root[data-theme=dark] [class~="text-[#31575a]"],:root[data-theme=dark] [class~="text-slate-800"]{color:var(--ink)!important}
+:root[data-theme=dark] [class~="text-slate-400"],:root[data-theme=dark] [class~="text-slate-500"],:root[data-theme=dark] [class~="text-slate-600"]{color:var(--muted)!important}
+:root[data-theme=dark] [class~="text-[#d04f46]"]{color:#ff8f84!important}
+:root[data-motion=reduce] *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+
+
+@media (max-width: 1040px) {
+  .sidebar { width:210px; }
+  .main-shell { margin-left:210px; }
+  .page-content { padding-inline:24px; }
+  .topbar { padding-inline:24px; }
+}
+@media (max-width: 760px) {
+  .sidebar { display:none; }
+  .main-shell { margin-left:0; padding-bottom:75px; }
+  .topbar { min-height:62px; padding-inline:16px; }
+  .page-content { padding:23px 16px 32px; }
+  .mobile-nav {
+    position:fixed; inset:auto 0 0; z-index:40; display:flex; justify-content:space-around;
+    border-top:1px solid var(--line); background:color-mix(in srgb,var(--surface) 94%,transparent);
+    padding:8px 5px calc(8px + env(safe-area-inset-bottom)); backdrop-filter:blur(16px);
+  }
+  .mobile-nav a { display:flex; min-width:59px; flex-direction:column; align-items:center; gap:4px; color:var(--muted); font-size:10px; font-weight:650; text-decoration:none; padding:4px; }
+  .mobile-nav a.active { color:var(--pilot-strong); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior:auto !important; animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; }
+}
+
+body{font-family:Inter,system-ui,sans-serif}.font-display{font-family:Manrope,Inter,system-ui,sans-serif}
+:root{padding-top:env(safe-area-inset-top,0px)}
+</style></head>
+<body><div id="app"></div>
+<script>
+const addDays=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const subjectCatalog = [
+    { id: "physics", name: "Physics", slug: "physics", color: "teal" },
+    { id: "chemistry", name: "Chemistry", slug: "chemistry", color: "amber" },
+    { id: "mathematics", name: "Mathematics", slug: "mathematics", color: "blue" },
+    { id: "biology", name: "Biology", slug: "biology", color: "green" },
+    { id: "history", name: "History", slug: "history", color: "violet" },
+    { id: "polity", name: "Polity", slug: "polity", color: "blue" },
+    { id: "geography", name: "Geography", slug: "geography", color: "teal" },
+    { id: "quantitative-aptitude", name: "Quantitative Aptitude", slug: "quantitative-aptitude", color: "amber" },
+    { id: "reasoning", name: "Reasoning", slug: "reasoning", color: "violet" },
+    { id: "english", name: "English", slug: "english", color: "green" },
+    { id: "programming", name: "Programming", slug: "programming", color: "blue" },
+    { id: "data-structures", name: "Data Structures & Algorithms", slug: "data-structures", color: "teal" },
+    { id: "web-development", name: "Web Development", slug: "web-development", color: "amber" },
+    { id: "science", name: "Science", slug: "science", color: "green" },
+    { id: "social-science", name: "Social Science", slug: "social-science", color: "violet" },
+];
+const examCatalog = [
+    {
+        id: "cbse-class-12",
+        name: "CBSE Class 12 (PCM)",
+        shortName: "CBSE 12 PCM",
+        category: "board",
+        description: "Complete CBSE 2026–27 Physics, Chemistry and Mathematics syllabus.",
+        subjects: ["physics", "chemistry", "mathematics"],
+        hasSeededDiagnostic: true,
+        classLevels: ["Class 12"],
+    },
+    {
+        id: "jee-main",
+        name: "JEE Main",
+        shortName: "JEE Main",
+        category: "entrance",
+        description: "Build confidence in Physics, Chemistry and Mathematics.",
+        subjects: ["physics", "chemistry", "mathematics"],
+        hasSeededDiagnostic: true,
+    },
+    {
+        id: "cbse-class-10",
+        name: "CBSE Class 10",
+        shortName: "CBSE 10",
+        category: "board",
+        description: "Complete CBSE 2026–27 core syllabus for Mathematics, Science, Social Science and English.",
+        subjects: ["mathematics", "science", "social-science", "english"],
+        hasSeededDiagnostic: false,
+        classLevels: ["Class 10"],
+    },
+    {
+        id: "neet-ug",
+        name: "NEET UG",
+        shortName: "NEET",
+        category: "entrance",
+        description: "Explore a study plan for medical entrance preparation.",
+        subjects: ["physics", "chemistry", "biology"],
+        hasSeededDiagnostic: false,
+    },
+    {
+        id: "upsc-cse",
+        name: "UPSC Civil Services",
+        shortName: "UPSC CSE",
+        category: "government",
+        description: "Plan general studies, revision and practice sessions.",
+        subjects: ["history", "polity", "geography"],
+        hasSeededDiagnostic: false,
+    },
+    {
+        id: "ssc-cgl",
+        name: "SSC CGL",
+        shortName: "SSC CGL",
+        category: "government",
+        description: "Strengthen quantitative aptitude, reasoning and English.",
+        subjects: ["quantitative-aptitude", "reasoning", "english"],
+        hasSeededDiagnostic: false,
+    },
+    {
+        id: "coding-foundations",
+        name: "Coding foundations",
+        shortName: "Coding",
+        category: "coding",
+        description: "Make steady progress in programming and problem solving.",
+        subjects: ["programming", "data-structures", "web-development"],
+        hasSeededDiagnostic: false,
+    },
+];
+// Keep this 30-topic catalog stable: the 150-question offline demo bank references these IDs.
+const seededTopicSets = {
+    "jee-main": [
+        { subjectId: "physics", subjectName: "Physics", topics: [["Kinematics", "Position, velocity, acceleration and motion graphs."], ["Newton's Laws of Motion", "Free-body diagrams, friction, tension and connected bodies."], ["Work, Energy & Power", "Work-energy theorem, conservation and power."], ["Electrostatics", "Electric charge, fields, potential and capacitance."], ["Current Electricity", "Resistance networks, cells and circuit laws."]] },
+        { subjectId: "chemistry", subjectName: "Chemistry", topics: [["Mole Concept", "Moles, molar mass, limiting reagents and concentration."], ["Atomic Structure", "Quantum numbers, orbitals and electronic configuration."], ["Chemical Bonding", "Lewis structures, molecular shapes and bond properties."], ["Thermodynamics", "Enthalpy, entropy, internal energy and spontaneity."], ["Chemical Equilibrium", "Equilibrium constants, reaction quotient and shifts."]] },
+        { subjectId: "mathematics", subjectName: "Mathematics", topics: [["Quadratic Equations", "Roots, discriminants and relations between roots."], ["Trigonometry", "Identities, equations, graphs and trigonometric functions."], ["Limits & Continuity", "Limit evaluation and continuity at a point."], ["Differentiation", "Derivatives, tangents and rates of change."], ["Probability", "Counting, events and conditional probability."]] },
+    ],
+    "cbse-class-12": [
+        { subjectId: "physics", subjectName: "Physics", topics: [["Electric Charges & Fields", "Coulomb's law, electric fields and Gauss's law."], ["Electrostatic Potential", "Potential, potential energy and capacitors."], ["Current Electricity", "Ohm's law, resistivity, cells and circuit laws."], ["Ray Optics", "Reflection, refraction, lenses and optical instruments."], ["Dual Nature of Matter", "Photoelectric effect, photons and de Broglie wavelength."]] },
+        { subjectId: "chemistry", subjectName: "Chemistry", topics: [["Solutions", "Concentration measures and colligative properties."], ["Electrochemistry", "Electrode potentials, cells and the Nernst equation."], ["Chemical Kinetics", "Rate laws, reaction order and integrated equations."], ["Coordination Compounds", "Nomenclature, bonding and coordination isomerism."], ["Biomolecules", "Carbohydrates, proteins, nucleic acids and vitamins."]] },
+        { subjectId: "mathematics", subjectName: "Mathematics", topics: [["Matrices", "Matrix operations, inverse and elementary transformations."], ["Continuity & Differentiability", "Continuity, chain rule and derivatives."], ["Integrals", "Indefinite, definite and application of integration."], ["Vectors & 3D Geometry", "Vector operations, lines and planes in space."], ["Probability", "Conditional probability, Bayes' theorem and distributions."]] },
+    ],
+};
+// Starter syllabi for entrance, government-exam and coding pathways.
+const generatedTopicSets = {
+    "neet-ug": [
+        { subjectId: "physics", subjectName: "Physics", topics: [["Units & Measurements", "Dimensions, errors and significant figures."], ["Laws of Motion", "Force, friction, momentum and Newton's laws."], ["Work, Energy & Power", "Energy, power and conservation in mechanics."], ["Electrostatics", "Charges, electric field, potential and capacitors."], ["Current Electricity", "Resistors, cells and electric circuits."]] },
+        { subjectId: "chemistry", subjectName: "Chemistry", topics: [["Some Basic Concepts", "Moles, stoichiometry and concentration."], ["Chemical Bonding", "Bonding, molecular geometry and hybridisation."], ["Equilibrium", "Chemical equilibria and acid-base balance."], ["Thermodynamics", "Enthalpy, entropy and reaction spontaneity."], ["Organic Functional Groups", "Naming and characteristic organic reactions."]] },
+        { subjectId: "biology", subjectName: "Biology", topics: [["Cell: The Unit of Life", "Cell structure and organelles."], ["Human Physiology", "Digestion, respiration and circulation."], ["Genetics & Evolution", "Inheritance, molecular genetics and evolution."], ["Plant Physiology", "Photosynthesis, respiration and transport."], ["Ecology", "Populations, ecosystems and biodiversity."]] },
+    ],
+    "upsc-cse": [
+        { subjectId: "history", subjectName: "History", topics: [["Ancient India", "Society, sources and major historical periods."], ["Medieval India", "Regional powers, administration and culture."], ["Modern India", "Colonial rule, reform and the national movement."], ["World History", "Major revolutions, conflicts and global change."], ["Art & Culture", "Architecture, literature, philosophy and heritage."]] },
+        { subjectId: "polity", subjectName: "Polity", topics: [["Constitutional Framework", "Constitutional values, sources and structure."], ["Fundamental Rights", "Rights, duties and constitutional remedies."], ["Parliament", "Legislative process, functions and accountability."], ["Federalism", "Union-state relations and institutional roles."], ["Governance", "Transparency, citizen services and public policy."]] },
+        { subjectId: "geography", subjectName: "Geography", topics: [["Physical Geography", "Landforms, climate and earth systems."], ["Indian Geography", "Physiography, rivers and monsoon patterns."], ["Resources", "Distribution, use and sustainability of resources."], ["Agriculture", "Cropping systems, irrigation and food security."], ["Environment", "Ecosystems, conservation and climate change."]] },
+    ],
+    "ssc-cgl": [
+        { subjectId: "quantitative-aptitude", subjectName: "Quantitative Aptitude", topics: [["Percentages", "Comparisons, successive change and applications."], ["Ratio & Proportion", "Ratios, variation and sharing quantities."], ["Profit & Loss", "Cost price, selling price and discount."], ["Time & Work", "Work rates, efficiency and combined tasks."], ["Data Interpretation", "Tables, charts and quantitative comparisons."]] },
+        { subjectId: "reasoning", subjectName: "Reasoning", topics: [["Analogy & Classification", "Pattern matching and identifying relationships."], ["Number Series", "Arithmetic and logical sequence patterns."], ["Coding-Decoding", "Rule-based symbol and letter transformations."], ["Syllogisms", "Deductive reasoning with categorical statements."], ["Spatial Reasoning", "Directions, ranking and visual patterns."]] },
+        { subjectId: "english", subjectName: "English", topics: [["Vocabulary", "Contextual meaning, synonyms and antonyms."], ["Grammar", "Agreement, tense, articles and prepositions."], ["Sentence Improvement", "Clarity, correctness and concise revision."], ["Reading Comprehension", "Main ideas, inference and evidence."], ["Cloze & Error Spotting", "Context, usage and grammatical diagnosis."]] },
+    ],
+    "coding-foundations": [
+        { subjectId: "programming", subjectName: "Programming", topics: [["Variables & Types", "Values, primitive types and safe conversion."], ["Control Flow", "Conditions, loops and Boolean logic."], ["Functions", "Parameters, return values and decomposition."], ["Object-Oriented Basics", "Classes, objects, encapsulation and composition."], ["Debugging & Testing", "Reproducible bugs, assertions and test cases."]] },
+        { subjectId: "data-structures", subjectName: "Data Structures & Algorithms", topics: [["Arrays & Strings", "Traversal, indexing, mutation and common patterns."], ["Stacks & Queues", "LIFO/FIFO operations and use cases."], ["Hash Maps & Sets", "Lookup, counting and expected complexity."], ["Trees & Graphs", "Traversal, representation and connectivity."], ["Algorithmic Complexity", "Time/space costs and Big-O reasoning."]] },
+        { subjectId: "web-development", subjectName: "Web Development", topics: [["HTML & Accessibility", "Semantic structure, forms and accessible names."], ["CSS Layout", "Responsive layout, box model and composition."], ["JavaScript in the Browser", "DOM, events and browser APIs."], ["HTTP & APIs", "Requests, JSON, status codes and error handling."], ["Frontend State", "Component state, forms and reliable UI updates."]] },
+    ],
+};
+const completeCbseTopicSets = {
+    "cbse-class-10": [
+        { subjectId: "mathematics", subjectName: "Mathematics", topics: [
+                ["Real Numbers", "Fundamental Theorem of Arithmetic and proofs of irrationality."],
+                ["Polynomials", "Zeros of polynomials and relationships between zeros and coefficients."],
+                ["Pair of Linear Equations in Two Variables", "Graphical, substitution and elimination methods; consistency and applications."],
+                ["Quadratic Equations", "Factorisation, quadratic formula, discriminant and applications."],
+                ["Arithmetic Progressions", "Nth term, sums and applications of arithmetic progressions."],
+                ["Coordinate Geometry", "Distance and section formulae in the coordinate plane."],
+                ["Triangles", "Similarity, Basic Proportionality Theorem and related results."],
+                ["Circles", "Tangents, the radius at the point of contact and equal tangent lengths."],
+                ["Introduction to Trigonometry", "Ratios of acute angles, standard angles and relationships."],
+                ["Trigonometric Identities", "Proof and use of the identity sin²A + cos²A = 1."],
+                ["Heights and Distances", "Applications of trigonometric ratios to elevation and depression."],
+                ["Areas Related to Circles", "Areas of sectors and segments and related perimeters."],
+                ["Surface Areas and Volumes", "Surface area and volume of solids and combinations of solids."],
+                ["Statistics", "Mean, median and mode of grouped data."],
+                ["Probability", "Classical probability and simple event problems."],
+            ] },
+        { subjectId: "science", subjectName: "Science", topics: [
+                ["Chemical Reactions and Equations", "Balanced equations and combination, decomposition, displacement, precipitation, redox and energy changes."],
+                ["Acids, Bases and Salts", "Indicators, reactions, pH, neutralisation and common salts."],
+                ["Metals and Non-metals", "Properties, reactivity, ionic compounds, metallurgy and corrosion."],
+                ["Carbon and its Compounds", "Covalent bonding, hydrocarbons, functional groups, reactions, ethanol, ethanoic acid, soaps and detergents."],
+                ["Periodic Classification of Elements", "Historical classifications and the modern periodic table. Formative-only: CBSE says this topic is not assessed in the year-end examination.", "formative-only"],
+                ["Life Processes", "Nutrition, respiration, transport and excretion in plants and animals."],
+                ["Control and Coordination", "Plant tropisms and hormones, nervous control, reflexes and animal hormones."],
+                ["Reproduction", "Asexual and sexual reproduction, reproductive health and family planning."],
+                ["Heredity", "Inheritance of traits, Mendel's contribution and sex determination. Formative-only under the CBSE Heredity and Evolution note.", "formative-only"],
+                ["Evolution", "Acquired and inherited traits, speciation, fossils and evolutionary relationships. Formative-only: not assessed in the year-end examination.", "formative-only"],
+                ["Light: Reflection and Refraction", "Spherical mirrors and lenses, ray diagrams, formulae, magnification and refraction."],
+                ["The Human Eye and the Colourful World", "The eye, vision defects and correction, prism refraction, dispersion and scattering."],
+                ["Electricity", "Current, potential difference, Ohm's law, resistance combinations, heating and electric power."],
+                ["Magnetic Effects of Electric Current", "Magnetic fields and field lines, current-carrying wires and coils, force, AC and domestic circuits."],
+                ["Motor, Electromagnetic Induction and Electric Generator", "Motor principle, electromagnetic induction and generator. Formative-only: CBSE excludes this content from year-end assessment.", "formative-only"],
+                ["Our Environment", "Ecosystems, environmental problems, ozone depletion, waste and biodegradable substances."],
+            ] },
+        { subjectId: "social-science", subjectName: "Social Science", topics: [
+                ["The Rise of Nationalism in Europe", "Revolutions, nationalism and the formation of nation-states in Europe."],
+                ["Nationalism in India", "The national movement, collective belonging and mass mobilisation."],
+                ["The Making of a Global World", "Pre-modern global links and the 19th-century world are board-exam content; later subtopics are included in the interdisciplinary project.", "board-and-project"],
+                ["The Age of Industrialisation", "Pre- and post-industrialisation and its impact. Periodic-assessment-only topic, not evaluated in the Class X board examination.", "formative-only"],
+                ["Print Culture and the Modern World", "Print technology from East Asia through Europe and India and its social effects."],
+                ["Resources and Development", "Resource planning, land use and sustainable development."],
+                ["Forest and Wildlife Resources", "Biodiversity, conservation and sustainable forest use."],
+                ["Water Resources", "Water conservation and multipurpose river projects."],
+                ["Agriculture", "Farming systems, crop production and challenges in Indian agriculture."],
+                ["Minerals and Energy Resources", "Mineral and energy resource distribution and use."],
+                ["Manufacturing Industries", "Industrial types, location factors, economic role and environmental effects."],
+                ["Lifelines of National Economy", "Transport and communication links; map work is assessed in the board examination, while the chapter participates in project work.", "board-and-project"],
+                ["Power-sharing", "Forms and value of power-sharing in democratic systems."],
+                ["Federalism", "Federal features and how federalism works in India."],
+                ["Gender, Religion and Caste", "Social differences and their expression in democratic politics."],
+                ["Political Parties", "Party systems, functions and challenges in democracy."],
+                ["Outcomes of Democracy", "How democratic institutions and processes are evaluated."],
+                ["Development", "Income, development goals and sustainable development indicators."],
+                ["Sectors of the Indian Economy", "Primary, secondary and tertiary sectors, employment and organised work."],
+                ["Money and Credit", "Money, formal and informal credit and self-help groups."],
+                ["Globalisation and the Indian Economy", "Global production, trade, WTO and fair globalisation; specified subtopics also form the interdisciplinary project.", "board-and-project"],
+                ["Consumer Rights", "Consumer protection and awareness. Project-work chapter.", "project-map-only"],
+            ] },
+        { subjectId: "english", subjectName: "English Language and Literature", topics: [
+                ["Reading Comprehension", "Discursive and case-based unseen passages, inference, interpretation and vocabulary."],
+                ["Grammar", "Determiners, tenses, modals, subject–verb concord and reported speech."],
+                ["Writing Skills", "Formal letters and analytical paragraphs based on maps, charts, graphs or cues."],
+                ["Words and Expressions–II · Units 1–4", "Prescribed Class X English workbook Units 1 to 4."],
+                ["Words and Expressions–II · Units 7–11", "Prescribed Class X English workbook Units 7 to 11."],
+                ["A Letter to God", "First Flight · prose."],
+                ["Nelson Mandela: Long Walk to Freedom", "First Flight · prose."],
+                ["Stories About Flying", "First Flight · includes His First Flight and The Black Aeroplane."],
+                ["From the Diary of Anne Frank", "First Flight · prose."],
+                ["Glimpses of India", "First Flight · includes A Baker from Goa, Coorg and Tea from Assam."],
+                ["Mijbil the Otter", "First Flight · prose."],
+                ["Madam Rides the Bus", "First Flight · prose."],
+                ["The Sermon at Benares", "First Flight · prose."],
+                ["The Proposal", "First Flight · play."],
+                ["Dust of Snow", "First Flight · poem."],
+                ["Fire and Ice", "First Flight · poem."],
+                ["A Tiger in the Zoo", "First Flight · poem."],
+                ["How to Tell Wild Animals", "First Flight · poem."],
+                ["The Ball Poem", "First Flight · poem."],
+                ["Amanda!", "First Flight · poem."],
+                ["The Trees", "First Flight · poem."],
+                ["Fog", "First Flight · poem."],
+                ["The Tale of Custard the Dragon", "First Flight · poem."],
+                ["For Anne Gregory", "First Flight · poem."],
+                ["A Triumph of Surgery", "Footprints Without Feet · supplementary reader."],
+                ["The Thief's Story", "Footprints Without Feet · supplementary reader."],
+                ["The Midnight Visitor", "Footprints Without Feet · supplementary reader."],
+                ["A Question of Trust", "Footprints Without Feet · supplementary reader."],
+                ["Footprints Without Feet", "Footprints Without Feet · supplementary reader."],
+                ["The Making of a Scientist", "Footprints Without Feet · supplementary reader."],
+                ["The Necklace", "Footprints Without Feet · supplementary reader."],
+                ["Bholi", "Footprints Without Feet · supplementary reader."],
+                ["The Book that Saved the Earth", "Footprints Without Feet · supplementary reader."],
+            ] },
+    ],
+    "cbse-class-12": [
+        { subjectId: "physics", subjectName: "Physics", topics: [
+                ["Electric Charges and Fields", "Chapter 1 · Coulomb's law, electric fields, dipoles, flux and Gauss's law."],
+                ["Electrostatic Potential and Capacitance", "Chapter 2 · potential, dielectrics, capacitors and stored energy."],
+                ["Current Electricity", "Chapter 3 · current, drift velocity, Ohm's law, cells, Kirchhoff's rules and Wheatstone bridge."],
+                ["Moving Charges and Magnetism", "Chapter 4 · magnetic fields, Biot–Savart and Ampere laws, forces, torque and galvanometers."],
+                ["Magnetism and Matter", "Chapter 5 · bar magnets, magnetic fields and magnetic materials."],
+                ["Electromagnetic Induction", "Chapter 6 · Faraday's laws, induced emf, Lenz's law and induction."],
+                ["Alternating Current", "Chapter 7 · RMS values, reactance, LCR circuits, power, generators and transformers."],
+                ["Electromagnetic Waves", "Chapter 8 · wave characteristics and the electromagnetic spectrum."],
+                ["Ray Optics and Optical Instruments", "Chapter 9 · mirrors, refraction, lenses, prisms, microscopes and telescopes."],
+                ["Wave Optics", "Chapter 10 · Huygens' principle, interference, Young's experiment and diffraction."],
+                ["Dual Nature of Radiation and Matter", "Chapter 11 · photoelectric effect, photons and de Broglie matter waves."],
+                ["Atoms", "Chapter 12 · Rutherford and Bohr models and hydrogen spectra."],
+                ["Nuclei", "Chapter 13 · nuclear size and force, mass defect, binding energy, fission and fusion."],
+                ["Semiconductor Electronics: Materials, Devices and Simple Circuits", "Chapter 14 · semiconductor materials, devices and simple circuits."],
+            ] },
+        { subjectId: "chemistry", subjectName: "Chemistry", topics: [
+                ["Solutions", "Concentration, solubility, vapour pressure and colligative properties."],
+                ["Electrochemistry", "Electrochemical cells, Nernst equation, conductance, electrolysis, batteries and corrosion."],
+                ["Chemical Kinetics", "Rates, rate laws, integrated equations and temperature dependence."],
+                ["d- and f-Block Elements", "Electronic configurations, transition elements, lanthanoids and actinoids."],
+                ["Coordination Compounds", "Nomenclature, isomerism, bonding and applications."],
+                ["Haloalkanes and Haloarenes", "Classification, preparation, properties and reactions of halogen compounds."],
+                ["Alcohols, Phenols and Ethers", "Functional-group structures, nomenclature, properties and reactions."],
+                ["Aldehydes, Ketones and Carboxylic Acids", "Carbonyl and carboxyl groups, preparation, reactions and uses."],
+                ["Amines", "Classification, preparation, properties, reactions and diazonium salts."],
+                ["Biomolecules", "Carbohydrates, proteins, enzymes, vitamins, nucleic acids and hormones."],
+                ["Surface Chemistry", "Adsorption, colloids and emulsions. Formative-only under the CBSE 2026–27 curriculum.", "formative-only"],
+                ["General Principles and Processes of Isolation of Elements", "Principles and processes of metal extraction and refining. Formative-only.", "formative-only"],
+                ["Polymers", "Polymerisation, homopolymers and copolymers. Formative-only.", "formative-only"],
+                ["Chemistry in Everyday Life", "Selected medicinal and food chemicals. Formative-only.", "formative-only"],
+            ] },
+        { subjectId: "mathematics", subjectName: "Mathematics", topics: [
+                ["Relations and Functions", "Types of relations and one-to-one and onto functions."],
+                ["Inverse Trigonometric Functions", "Principal value branches, domains, ranges and graphs."],
+                ["Matrices", "Matrix types and operations, transpose, inverse and properties."],
+                ["Determinants", "Minors, cofactors, area, adjoint, inverse and linear systems."],
+                ["Continuity and Differentiability", "Continuity, derivatives, chain rule, implicit/parametric and higher derivatives."],
+                ["Applications of Derivatives", "Rates of change, increasing/decreasing functions, maxima and minima."],
+                ["Integrals", "Integration methods, definite integrals and the Fundamental Theorem of Calculus."],
+                ["Application of Integrals", "Areas under simple curves, including standard lines, circles, parabolas and ellipses."],
+                ["Differential Equations", "Order, degree, solutions, separation of variables and first-order equations."],
+                ["Vectors", "Vector operations, direction ratios, dot product and cross product."],
+                ["Three-dimensional Geometry", "Lines in space, equations, angles and shortest distance between skew lines."],
+                ["Linear Programming", "Constraints, objective functions, feasible regions and graphical optimisation."],
+                ["Probability", "Conditional probability, independent events, total probability and Bayes' theorem."],
+            ] },
+    ],
+};
+function flattenTopicSets(topicSets, idOverrides = {}) {
+    return Object.entries(topicSets).flatMap(([examId, groups]) => groups.flatMap(group => group.topics.map(([name, description, syllabusStatus], index) => {
+        const key = `${examId}:${group.subjectId}:${name}`;
+        const generatedId = `${examId}-${group.subjectId}-${name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}`;
+        return {
+            id: idOverrides[key] ?? generatedId,
+            examId,
+            subjectId: group.subjectId,
+            subjectName: group.subjectName,
+            name,
+            description,
+            sortOrder: index + 1,
+            ...(syllabusStatus ? { syllabusStatus } : {}),
+        };
+    })));
+}
+const demoTopics = flattenTopicSets(seededTopicSets);
+const generatedTopics = flattenTopicSets(generatedTopicSets);
+const seededCbseTopicIds = {
+    "cbse-class-12:physics:Electric Charges and Fields": "cbse-class-12-physics-electric-charges-fields",
+    "cbse-class-12:physics:Electrostatic Potential and Capacitance": "cbse-class-12-physics-electrostatic-potential",
+    "cbse-class-12:physics:Current Electricity": "cbse-class-12-physics-current-electricity",
+    "cbse-class-12:physics:Ray Optics and Optical Instruments": "cbse-class-12-physics-ray-optics",
+    "cbse-class-12:physics:Dual Nature of Radiation and Matter": "cbse-class-12-physics-dual-nature-of-matter",
+    "cbse-class-12:chemistry:Solutions": "cbse-class-12-chemistry-solutions",
+    "cbse-class-12:chemistry:Electrochemistry": "cbse-class-12-chemistry-electrochemistry",
+    "cbse-class-12:chemistry:Chemical Kinetics": "cbse-class-12-chemistry-chemical-kinetics",
+    "cbse-class-12:chemistry:Coordination Compounds": "cbse-class-12-chemistry-coordination-compounds",
+    "cbse-class-12:chemistry:Biomolecules": "cbse-class-12-chemistry-biomolecules",
+    "cbse-class-12:mathematics:Matrices": "cbse-class-12-mathematics-matrices",
+    "cbse-class-12:mathematics:Continuity and Differentiability": "cbse-class-12-mathematics-continuity-differentiability",
+    "cbse-class-12:mathematics:Integrals": "cbse-class-12-mathematics-integrals",
+    "cbse-class-12:mathematics:Vectors": "cbse-class-12-mathematics-vectors-3d-geometry",
+    "cbse-class-12:mathematics:Probability": "cbse-class-12-mathematics-probability",
+};
+const cbseSyllabusTopics = flattenTopicSets(completeCbseTopicSets, seededCbseTopicIds);
+const pathwayTopics = [
+    ...demoTopics.filter(topic => topic.examId !== "cbse-class-12"),
+    ...generatedTopics,
+    ...cbseSyllabusTopics,
+];
+const demoExamIds = ["cbse-class-12", "jee-main"];
+function topicsForExam(examId) {
+    return pathwayTopics.filter(topic => topic.examId === examId);
+}
+function subjectsForExam(examId) {
+    const exam = examCatalog.find(item => item.id === examId);
+    return (exam?.subjects ?? []).map(id => {
+        const subject = subjectCatalog.find(subject => subject.id === id);
+        return { id, name: subject?.name ?? id.replace(/-/g, " ").replace(/\b\w/g, letter => letter.toUpperCase()) };
+    });
+}
+function getTopic(topicId) {
+    return pathwayTopics.find(topic => topic.id === topicId);
+}
+const DAY_MS = 86400000;
+function parseDay(value) {
+    if (value instanceof Date)
+        return new Date(value.getFullYear(), value.getMonth(), value.getDate());
+    const [year, month, day] = value.slice(0, 10).split("-").map(Number);
+    return new Date(year, month - 1, day);
+}
+function dayKey(date) {
+    return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
+}
+function distributeMinutes(total) {
+    const shares = [0.35, 0.2, 0.3, 0.15];
+    const result = shares.map(share => Math.floor(total * share));
+    result[0] += total - result.reduce((sum, value) => sum + value, 0);
+    return result;
+}
+function asPriorityCycle(scores, topics) {
+    const scoreMap = new Map(scores.map(score => [score.topicId, score.score]));
+    const ordered = [...topics].sort((a, b) => (scoreMap.get(a.id) ?? 55) - (scoreMap.get(b.id) ?? 55) || a.sortOrder - b.sortOrder);
+    return ordered.flatMap(topic => {
+        const score = scoreMap.get(topic.id) ?? 55;
+        const repetitions = Math.max(1, Math.min(8, Math.ceil((101 - score) / 14)));
+        return Array.from({ length: repetitions }, () => topic);
+    });
+}
+function createTask(dayId, date, examId, task, index) {
+    return {
+        ...task,
+        id: `${dayId}-task-${index + 1}`,
+        dayId,
+        date,
+        examId,
+        status: "pending",
+        resourceIds: [],
+    };
+}
+function subjectOrder(topics, scores, confidence = {}) {
+    const scoreMap = new Map(scores.map(score => [score.topicId, score.score]));
+    return [...new Set(topics.map(topic => topic.subjectId))].map(subjectId => {
+        const subjectTopics = topics.filter(topic => topic.subjectId === subjectId);
+        const average = subjectTopics.length
+            ? subjectTopics.reduce((sum, topic) => sum + (scoreMap.get(topic.id) ?? 55), 0) / subjectTopics.length
+            : 55;
+        const rating = confidence[subjectId];
+        return { subjectId, subjectName: subjectTopics[0]?.subjectName ?? subjectId, weight: rating ? 6 - Math.max(1, Math.min(5, rating)) : (101 - average) / 20 };
+    });
+}
+function balancedMinutes(total, subjects, dayIndex) {
+    const result = new Map();
+    if (!subjects.length)
+        return result;
+    const blockCount = Math.floor(total / 20);
+    const selected = subjects.length <= blockCount
+        ? subjects
+        : Array.from({ length: Math.max(1, blockCount) }, (_, index) => subjects[(index + dayIndex) % subjects.length]);
+    selected.forEach(subject => result.set(subject.subjectId, 20));
+    const pool = total - selected.length * 20;
+    const weightTotal = selected.reduce((sum, subject) => sum + subject.weight, 0) || 1;
+    let given = 0;
+    selected.forEach((subject, index) => {
+        const extra = index === selected.length - 1 ? pool - given : Math.floor(pool * subject.weight / weightTotal);
+        result.set(subject.subjectId, (result.get(subject.subjectId) ?? 0) + extra);
+        given += extra;
+    });
+    return result;
+}
+/** Deterministic schedule: low-confidence topics recur more often; every week includes revision. */
+function buildRoadmap(input) {
+    const dailyMinutes = Math.max(15, Math.min(720, Math.round(input.dailyMinutes)));
+    const start = parseDay(input.startDate ?? new Date());
+    const end = parseDay(input.targetDate);
+    const span = Math.max(1, Math.ceil((end.getTime() - start.getTime()) / DAY_MS) + 1);
+    const days = Math.min(span, 730);
+    const scoreMap = new Map(input.scores.map(score => [score.topicId, score.score]));
+    const cycle = asPriorityCycle(input.scores, input.topics);
+    const balancedSubjects = input.balanceByStrength ? subjectOrder(input.topics, input.scores, input.subjectConfidence) : [];
+    const compactCoverage = input.topics.length > days;
+    const coverageByDay = Array.from({ length: days }, () => []);
+    if (compactCoverage) {
+        const orderedTopics = [...input.topics].sort((a, b) => (scoreMap.get(a.id) ?? 55) - (scoreMap.get(b.id) ?? 55) || a.sortOrder - b.sortOrder);
+        orderedTopics.forEach((topic, topicIndex) => {
+            const dayIndex = Math.min(days - 1, Math.floor(topicIndex * days / orderedTopics.length));
+            coverageByDay[dayIndex].push(topic);
+        });
+    }
+    return Array.from({ length: days }, (_, index) => {
+        const dateValue = dayKey(addDays(start, index));
+        const dayId = `${input.examId}-${dateValue}`;
+        const isMockTest = index > 0 && ((index + 1) % 14 === 0 || (index === days - 1 && days >= 3));
+        const isRevision = !isMockTest && (index + 1) % 7 === 0;
+        const focus = cycle.length ? cycle[index % cycle.length] : undefined;
+        const lowScore = focus ? scoreMap.get(focus.id) : undefined;
+        const title = isMockTest ? "Checkpoint · mock test" : isRevision ? "Consolidate · weekly review" : "Focused learning";
+        let tasks;
+        if (input.balanceByStrength && balancedSubjects.length && !compactCoverage) {
+            const minutesBySubject = balancedMinutes(dailyMinutes, balancedSubjects, index);
+            const topicBySubject = new Map();
+            for (const topic of input.topics) {
+                const queue = topicBySubject.get(topic.subjectId) ?? [];
+                queue.push(topic);
+                topicBySubject.set(topic.subjectId, queue);
+            }
+            let taskIndex = 0;
+            tasks = [...minutesBySubject.entries()].map(([subjectId, minutes]) => {
+                const queue = topicBySubject.get(subjectId) ?? [];
+                const topic = queue[index % Math.max(1, queue.length)];
+                const subject = balancedSubjects.find(item => item.subjectId === subjectId);
+                return createTask(dayId, dateValue, input.examId, {
+                    title: `${subject?.subjectName ?? "Subject"} focus · ${topic?.name ?? "review and practice"}`,
+                    type: isMockTest ? "mock" : isRevision ? "revision" : "learn",
+                    estimatedMinutes: minutes,
+                    topicId: topic?.id,
+                    topicName: topic?.name ?? "Subject review",
+                    subjectName: subject?.subjectName,
+                    questionCount: isMockTest ? 10 : undefined,
+                }, taskIndex++);
+            });
+        }
+        else if (compactCoverage) {
+            const coverageTopics = coverageByDay[index];
+            const reservedMinutes = isMockTest
+                ? Math.max(1, Math.floor(dailyMinutes * 0.2))
+                : isRevision ? Math.max(1, Math.floor(dailyMinutes * 0.12)) : 0;
+            const chapterBudget = Math.max(0, dailyMinutes - reservedMinutes);
+            let taskIndex = 0;
+            tasks = [];
+            if (isMockTest && !input.balanceByStrength) {
+                tasks.push(createTask(dayId, dateValue, input.examId, {
+                    title: "Take a timed mixed-topic mock test",
+                    type: "mock",
+                    estimatedMinutes: reservedMinutes,
+                    questionCount: 20,
+                    topicName: "Mixed topics",
+                    subjectName: "All selected subjects",
+                }, taskIndex++));
+            }
+            else if (isRevision && !input.balanceByStrength) {
+                tasks.push(createTask(dayId, dateValue, input.examId, {
+                    title: "Consolidate · weekly review",
+                    type: "revision",
+                    estimatedMinutes: reservedMinutes,
+                    topicName: "All covered chapters",
+                    subjectName: "Selected syllabus",
+                }, taskIndex++));
+            }
+            if (input.balanceByStrength) {
+                const grouped = new Map();
+                for (const chapter of coverageTopics)
+                    grouped.set(chapter.subjectId, [...(grouped.get(chapter.subjectId) ?? []), chapter]);
+                const groups = [...grouped.values()];
+                const maxBlocks = Math.max(1, Math.floor(dailyMinutes / 20));
+                const selectedGroups = groups.length <= maxBlocks ? groups : [groups.flat()];
+                const minutes = selectedGroups.length === 1 ? dailyMinutes : 20;
+                selectedGroups.forEach((group, groupIndex) => {
+                    tasks.push(createTask(dayId, dateValue, input.examId, {
+                        title: `Syllabus sprint · ${group.length > 1 ? group[0]?.subjectName : group[0]?.subjectName}: ${group.map(chapter => chapter.name).join(" · ")}`,
+                        type: isMockTest ? "mock" : isRevision ? "revision" : "learn",
+                        estimatedMinutes: groupIndex === selectedGroups.length - 1 ? dailyMinutes - minutes * (selectedGroups.length - 1) : minutes,
+                        topicId: group[0]?.id,
+                        topicName: `${group.length} chapters in this sprint`,
+                        subjectName: group[0]?.subjectName,
+                    }, taskIndex++));
+                });
+            }
+            else if (coverageTopics.length > chapterBudget) {
+                const subjectGroups = new Map();
+                for (const chapter of coverageTopics) {
+                    const group = subjectGroups.get(chapter.subjectId) ?? [];
+                    group.push(chapter);
+                    subjectGroups.set(chapter.subjectId, group);
+                }
+                const groups = [...subjectGroups.values()];
+                let remainingMinutes = chapterBudget;
+                let remainingChapters = coverageTopics.length;
+                groups.forEach((group, groupIndex) => {
+                    const minutes = groupIndex === groups.length - 1
+                        ? remainingMinutes
+                        : Math.max(1, Math.floor(remainingMinutes * group.length / remainingChapters));
+                    remainingMinutes -= minutes;
+                    remainingChapters -= group.length;
+                    tasks.push(createTask(dayId, dateValue, input.examId, {
+                        title: `Syllabus sprint · ${group[0]?.subjectName}: ${group.map(chapter => chapter.name).join(" · ")}`,
+                        type: "learn",
+                        estimatedMinutes: minutes,
+                        topicName: `${group.length} chapters in this sprint`,
+                        subjectName: group[0]?.subjectName,
+                    }, taskIndex++));
+                });
+            }
+            else {
+                const minutesPerTopic = Math.floor(chapterBudget / Math.max(coverageTopics.length, 1));
+                for (const chapter of coverageTopics) {
+                    const score = scoreMap.get(chapter.id);
+                    const emphasis = score !== undefined && score < 40 ? "Start here · " : "";
+                    if (minutesPerTopic < 20) {
+                        tasks.push(createTask(dayId, dateValue, input.examId, {
+                            title: `${emphasis}Study ${chapter.name}`,
+                            type: "learn",
+                            estimatedMinutes: minutesPerTopic,
+                            topicId: chapter.id,
+                            topicName: chapter.name,
+                            subjectName: chapter.subjectName,
+                        }, taskIndex++));
+                    }
+                    else {
+                        const [learn, video, practice, quiz] = distributeMinutes(minutesPerTopic);
+                        const sessions = [
+                            { title: `${emphasis}Learn ${chapter.name}`, type: "learn", estimatedMinutes: learn },
+                            { title: `Watch a focused video on ${chapter.name}`, type: "video", estimatedMinutes: video },
+                            { title: `Practice questions on ${chapter.name}`, type: "practice", estimatedMinutes: practice, questionCount: 10 },
+                            { title: `Recall check · ${chapter.name}`, type: "quiz", estimatedMinutes: quiz, questionCount: 5 },
+                        ];
+                        for (const session of sessions) {
+                            if (!session.estimatedMinutes)
+                                continue;
+                            tasks.push(createTask(dayId, dateValue, input.examId, {
+                                ...session,
+                                topicId: chapter.id,
+                                topicName: chapter.name,
+                                subjectName: chapter.subjectName,
+                            }, taskIndex++));
+                        }
+                    }
+                }
+            }
+        }
+        else if (isMockTest) {
+            tasks = [createTask(dayId, dateValue, input.examId, {
+                    title: "Take a timed mixed-topic mock test",
+                    type: "mock",
+                    estimatedMinutes: dailyMinutes,
+                    questionCount: 20,
+                    topicName: "Mixed topics",
+                    subjectName: "All selected subjects",
+                }, 0)];
+        }
+        else if (isRevision) {
+            tasks = [createTask(dayId, dateValue, input.examId, {
+                    title: `Revisit ${focus?.name ?? "your recent topics"} and write a short recall summary`,
+                    type: "revision",
+                    estimatedMinutes: dailyMinutes,
+                    topicId: focus?.id,
+                    topicName: focus?.name ?? "Recent topics",
+                    subjectName: focus?.subjectName,
+                }, 0)];
+        }
+        else if (focus) {
+            const [learn, video, practice, quiz] = distributeMinutes(dailyMinutes);
+            const emphasis = lowScore !== undefined && lowScore < 40 ? "Start here · " : "";
+            tasks = [
+                createTask(dayId, dateValue, input.examId, {
+                    title: `${emphasis}Learn ${focus.name}`,
+                    type: "learn",
+                    estimatedMinutes: learn,
+                    topicId: focus.id,
+                    topicName: focus.name,
+                    subjectName: focus.subjectName,
+                }, 0),
+                createTask(dayId, dateValue, input.examId, {
+                    title: `Watch 2 focused videos on ${focus.name}`,
+                    type: "video",
+                    estimatedMinutes: video,
+                    topicId: focus.id,
+                    topicName: focus.name,
+                    subjectName: focus.subjectName,
+                }, 1),
+                createTask(dayId, dateValue, input.examId, {
+                    title: `Practice 15 questions on ${focus.name}`,
+                    type: "practice",
+                    estimatedMinutes: practice,
+                    questionCount: 15,
+                    topicId: focus.id,
+                    topicName: focus.name,
+                    subjectName: focus.subjectName,
+                }, 2),
+                createTask(dayId, dateValue, input.examId, {
+                    title: `Take a 5-question topic quiz · ${focus.name}`,
+                    type: "quiz",
+                    estimatedMinutes: quiz,
+                    questionCount: 5,
+                    topicId: focus.id,
+                    topicName: focus.name,
+                    subjectName: focus.subjectName,
+                }, 3),
+            ];
+        }
+        else {
+            tasks = [createTask(dayId, dateValue, input.examId, {
+                    title: "Set your first topics and take a short baseline quiz",
+                    type: "quiz",
+                    estimatedMinutes: dailyMinutes,
+                    questionCount: 5,
+                }, 0)];
+        }
+        return { id: dayId, date: dateValue, title, tasks, isRevision, isMockTest };
+    });
+}
+/** Move unfinished past tasks forward; append catch-up days when the target plan is full. */
+function rescheduleMissedTasks(days, today, dailyMinutes) {
+    const currentDay = parseDay(today);
+    const currentKey = dayKey(currentDay);
+    const next = days
+        .map(day => ({ ...day, tasks: day.tasks.map(task => ({ ...task })) }))
+        .sort((a, b) => a.date.localeCompare(b.date));
+    const capacity = Math.max(15, Math.round(dailyMinutes));
+    const missed = next.flatMap(day => day.tasks
+        .filter(task => parseDay(task.date) < currentDay && task.status !== "completed" && task.status !== "skipped")
+        .map(task => ({ sourceDate: day.date, task })));
+    for (const { sourceDate, task } of missed) {
+        const source = next.find(item => item.date === sourceDate);
+        if (source)
+            source.tasks = source.tasks.filter(item => item.id !== task.id);
+        let destination = next.find(day => {
+            if (day.date < currentKey)
+                return false;
+            const used = day.tasks.filter(item => item.status !== "skipped").reduce((sum, item) => sum + item.estimatedMinutes, 0);
+            return used + task.estimatedMinutes <= capacity;
+        });
+        if (!destination) {
+            let nextDate = currentDay;
+            const last = next.at(-1);
+            if (last && last.date >= currentKey)
+                nextDate = addDays(parseDay(last.date), 1);
+            else if (last)
+                nextDate = addDays(parseDay(last.date), 1);
+            destination = {
+                id: `catch-up-${dayKey(nextDate)}`,
+                date: dayKey(nextDate),
+                title: "Catch-up · moved study tasks",
+                tasks: [],
+                isRevision: false,
+                isMockTest: false,
+            };
+            next.push(destination);
+        }
+        destination.tasks.push({
+            ...task,
+            dayId: destination.id,
+            date: destination.date,
+            status: "rescheduled",
+            rescheduledFrom: sourceDate,
+        });
+    }
+    return next;
+}
+function roadmapProgress(days) {
+    const tasks = days.flatMap(day => day.tasks);
+    if (!tasks.length)
+        return 0;
+    return Math.round((tasks.filter(task => task.status === "completed").length / tasks.length) * 100);
+}
+const verifiedAt = "2026-11-15";
+const freeTestSeries = [
+    {
+        id: "cbse-class-12-sqp-2025-26",
+        examId: "cbse-class-12",
+        title: "Class XII Sample Question Papers & Marking Schemes · 2025–26",
+        provider: "CBSE Academic",
+        url: "https://cbseacademic.nic.in/sqp_classxii_2025-26.html",
+        resourceType: "official_papers",
+        description: "Official subject-wise Class XII sample question papers and marking schemes.",
+        isOfficial: true,
+        isFree: true,
+        verifiedAt,
+        verifiedSourceUrl: "https://cbseacademic.nic.in/sqp_classxii_2025-26.html",
+    },
+    {
+        id: "cbse-sample-paper-directory",
+        examId: "cbse-class-12",
+        title: "CBSE Sample Question Paper directory",
+        provider: "Central Board of Secondary Education",
+        url: "https://www.cbse.gov.in/cbsenew/samplepaper.html",
+        resourceType: "official_papers",
+        description: "Public directory of current and past sample papers for multiple subjects.",
+        isOfficial: true,
+        isFree: true,
+        verifiedAt,
+        verifiedSourceUrl: "https://www.cbse.gov.in/cbsenew/samplepaper.html",
+    },
+    {
+        id: "jee-main-free-mocks-vedantu",
+        examId: "jee-main",
+        title: "JEE Main free online mock test series",
+        provider: "Vedantu",
+        url: "https://www.vedantu.com/jee-main/mock-test-series",
+        resourceType: "free_mock",
+        description: "Free online mock-test examples for Physics, Chemistry and Mathematics; provider-operated, not an NTA paper archive.",
+        isOfficial: false,
+        isFree: true,
+        verifiedAt,
+        verifiedSourceUrl: "https://www.vedantu.com/jee-main/mock-test-series",
+    },
+    {
+        id: "jee-main-nta-official-archive",
+        examId: "jee-main",
+        title: "JEE Main official archive · previous papers and answer-key notices",
+        provider: "National Testing Agency · JEE Main",
+        url: "https://jeemain.nta.nic.in/document-category/archive/page/11/",
+        resourceType: "previous_year_papers",
+        description: "NTA's public archive includes older question-paper/recorded-response notices and answer keys; confirm the year and access conditions on each notice.",
+        isOfficial: true,
+        isFree: true,
+        verifiedAt,
+        verifiedSourceUrl: "https://jeemain.nta.nic.in/document-category/archive/page/11/",
+    },
+    {
+        id: "neet-nta-question-papers-archive",
+        examId: "neet-ug",
+        title: "NEET UG official previous-year question papers · archive",
+        provider: "National Testing Agency · NEET",
+        url: "https://neet.nta.nic.in/document-category/archive/page/7/",
+        resourceType: "previous_year_papers",
+        description: "Public archive listing accessible NEET question-paper PDFs. Check the exam year and paper code on the source page.",
+        isOfficial: true,
+        isFree: true,
+        verifiedAt,
+        verifiedSourceUrl: "https://neet.nta.nic.in/document-category/archive/page/7/",
+    },
+    {
+        id: "neet-allen-free-mocks",
+        examId: "neet-ug",
+        title: "NEET UG free mock test papers with answer keys",
+        provider: "ALLEN Career Institute",
+        url: "https://dlp.allen.ac.in/aiot/neet-ug-aiims-free-mock-test-paper-and-solutions.asp",
+        resourceType: "free_mock",
+        description: "Selected free sample mock papers and answer keys; other courses or test-series enrolments may be paid.",
+        isOfficial: false,
+        isFree: true,
+        verifiedAt,
+        verifiedSourceUrl: "https://dlp.allen.ac.in/aiot/neet-ug-aiims-free-mock-test-paper-and-solutions.asp",
+    },
+    {
+        id: "neet-byjus-papers",
+        examId: "neet-ug",
+        title: "NEET previous-year question papers with solutions",
+        provider: "BYJU'S",
+        url: "https://byjus.com/neet/neet-question-papers/",
+        resourceType: "previous_year_papers",
+        description: "Free PDF collection from a third-party publisher; not an official NTA archive.",
+        isOfficial: false,
+        isFree: true,
+        verifiedAt,
+        verifiedSourceUrl: "https://byjus.com/neet/neet-question-papers/",
+    },
+    {
+        id: "upsc-official-previous-papers",
+        examId: "upsc-cse",
+        title: "UPSC Previous Year Question Papers",
+        provider: "Union Public Service Commission",
+        url: "https://www.upsc.gov.in/examinations/previous-question-papers",
+        resourceType: "official_papers",
+        description: "Official Civil Services Preliminary and Main question papers with public PDF links.",
+        isOfficial: true,
+        isFree: true,
+        verifiedAt,
+        verifiedSourceUrl: "https://www.upsc.gov.in/examinations/previous-question-papers",
+    },
+    {
+        id: "upsc-ixambee-free-mocks",
+        examId: "upsc-cse",
+        title: "Free UPSC CSE mock tests",
+        provider: "ixamBee",
+        url: "https://www.ixambee.com/free-mock-tests/upsc-exams",
+        resourceType: "free_mock",
+        description: "Free mock-test items are available; some previous-paper features require a login.",
+        isOfficial: false,
+        isFree: true,
+        verifiedAt,
+        verifiedSourceUrl: "https://www.ixambee.com/free-mock-tests/upsc-exams",
+    },
+    {
+        id: "ssc-cgl-oswaal-previous-papers",
+        examId: "ssc-cgl",
+        title: "SSC CGL previous-year papers with solutions",
+        provider: "Oswaal360",
+        url: "https://www.oswaal360.com/pages/previous-year-papers-ssc-cgl",
+        resourceType: "previous_year_papers",
+        description: "Publicly reachable SSC CGL Tier I past-paper examples, answer keys and explanations.",
+        isOfficial: false,
+        isFree: true,
+        verifiedAt,
+        verifiedSourceUrl: "https://www.oswaal360.com/pages/previous-year-papers-ssc-cgl",
+    },
+    {
+        id: "coding-cbse-cs-paper",
+        examId: "coding-foundations",
+        subjectId: "programming",
+        title: "Class XII Computer Science question paper · Code 91/D",
+        provider: "Central Board of Secondary Education",
+        url: "https://www.cbse.gov.in/curric~1/qpms2020/qpcompt12/CS.pdf",
+        resourceType: "official_papers",
+        description: "A free CBSE paper with Python, algorithms, data structures and computer-science questions; an older sample, not a coding interview platform.",
+        isOfficial: true,
+        isFree: true,
+        verifiedAt,
+        verifiedSourceUrl: "https://www.cbse.gov.in/curric~1/qpms2020/qpcompt12/CS.pdf",
+    },
+    {
+        id: "coding-codechef-array-practice",
+        examId: "coding-foundations",
+        subjectId: "data-structures",
+        title: "Search an element in an array",
+        provider: "CodeChef",
+        url: "https://www.codechef.com/practice/course/arrays-new/ARRAYSP01/problems/SEARCHINARR",
+        resourceType: "practice_bank",
+        description: "Free public beginner problem for practising arrays and linear search.",
+        isOfficial: false,
+        isFree: true,
+        verifiedAt,
+        verifiedSourceUrl: "https://www.codechef.com/practice/course/arrays-new/ARRAYSP01/problems/SEARCHINARR",
+    },
+    {
+        id: "coding-hackerrank-interview-kit",
+        examId: "coding-foundations",
+        subjectId: "data-structures",
+        title: "Interview Preparation Kit",
+        provider: "HackerRank",
+        url: "https://www.hackerrank.com/interview/interview-preparation-kit",
+        resourceType: "practice_bank",
+        description: "Free public collection of algorithm and data-structure practice challenge categories.",
+        isOfficial: false,
+        isFree: true,
+        verifiedAt,
+        verifiedSourceUrl: "https://www.hackerrank.com/interview/interview-preparation-kit",
+    },
+];
+function filterTestSeries(examId, subjectId) {
+    return freeTestSeries.filter(item => (!examId || item.examId === examId) && (!subjectId || !item.subjectId || item.subjectId === subjectId));
+}
+const telegramVerifiedAt = "2026-11-15";
+// Links are listed only where both the public Telegram page and a first-party/credible
+// educator source were inspected. Student submissions are kept separate and never appear here.
+const verifiedTelegramChannels = [
+    {
+        id: "jee-allen-official",
+        examId: "jee-main",
+        name: "ALLEN JEE Official",
+        provider: "ALLEN Career Institute",
+        url: "https://t.me/ALLENJEEofficial",
+        description: "Official ALLEN channel for JEE Main aspirants.",
+        isOfficial: true,
+        verified: true,
+        isPublic: true,
+        verifiedAt: telegramVerifiedAt,
+        verificationSourceUrl: "https://t.me/s/allencareerinstitute_official",
+    },
+    {
+        id: "neet-prateek-jain-physics",
+        examId: "neet-ug",
+        subjectId: "physics",
+        name: "Prateek Jain · NEET Physics",
+        provider: "Prateek Jain · NEET Physics educator",
+        url: "https://t.me/NEET_PHYSICS",
+        description: "Public physics study channel linked from the educator's NEET profile.",
+        isOfficial: false,
+        verified: true,
+        isPublic: true,
+        verifiedAt: telegramVerifiedAt,
+        verificationSourceUrl: "https://unacademy.com/content/neet-ug/prateek-jain/",
+    },
+    {
+        id: "upsc-iasbaba-current-affairs",
+        examId: "upsc-cse",
+        name: "IASbaba Official · Current Affairs",
+        provider: "IASbaba",
+        url: "https://t.me/IASbabaOfficialAccount",
+        description: "UPSC and current-affairs updates linked by the education provider.",
+        isOfficial: true,
+        verified: true,
+        isPublic: true,
+        verifiedAt: telegramVerifiedAt,
+        verificationSourceUrl: "https://iasbaba.com/2026/10/current-affairs-ias-upsc-revamped-current-affairs-magazine-august-2026/",
+    },
+    {
+        id: "upsc-sarrthi-ias",
+        examId: "upsc-cse",
+        name: "Sarrthi IAS",
+        provider: "Sarrthi IAS",
+        url: "https://t.me/SarrthiMentorship",
+        description: "Public UPSC preparation and mentorship resources from Sarrthi IAS.",
+        isOfficial: true,
+        verified: true,
+        isPublic: true,
+        verifiedAt: telegramVerifiedAt,
+        verificationSourceUrl: "https://sarrthiias.com/",
+    },
+    {
+        id: "ssc-the-pundits",
+        examId: "ssc-cgl",
+        name: "The Pundits · SSC exams",
+        provider: "The Pundits",
+        url: "https://t.me/ThePundits_Official",
+        description: "SSC-focused study guidance and practice material from the linked educator brand.",
+        isOfficial: true,
+        verified: true,
+        isPublic: true,
+        verifiedAt: telegramVerifiedAt,
+        verificationSourceUrl: "https://www.thepunditsofficial.com/",
+    },
+    {
+        id: "coding-learn-code-durgesh",
+        examId: "coding-foundations",
+        subjectId: "programming",
+        name: "Learn Code With Durgesh",
+        provider: "Durgesh Kumar Tiwari · coding educator",
+        url: "https://t.me/learncodewithdurgesh",
+        description: "Public programming and DSA-learning channel linked from the educator's own site.",
+        isOfficial: false,
+        verified: true,
+        isPublic: true,
+        verifiedAt: telegramVerifiedAt,
+        verificationSourceUrl: "https://www.learncodewithdurgesh.com/",
+    },
+    {
+        id: "pw-official",
+        examIds: ["jee-main", "neet-ug", "cbse-class-12", "cbse-class-10"],
+        name: "Physics Wallah · Official",
+        provider: "Physics Wallah",
+        url: "https://t.me/Physics_Wallah_Official_Channel",
+        description: "Official PW channel (verified badge on Telegram) with announcements, quizzes and quick-revision posts for JEE, NEET and school students.",
+        isOfficial: true,
+        verified: true,
+        isPublic: true,
+        checkLevel: "page",
+        verifiedAt: telegramVerifiedAt,
+        verificationSourceUrl: "https://t.me/s/Physics_Wallah_Official_Channel",
+    },
+    {
+        id: "pw-jee-wallah",
+        examIds: ["jee-main", "cbse-class-12"],
+        name: "JEE Wallah · PW",
+        provider: "Physics Wallah",
+        url: "https://t.me/pwjeewallah",
+        description: "PW's JEE-focused Telegram channel, linked in PW's own lecture descriptions.",
+        isOfficial: true,
+        verified: true,
+        isPublic: true,
+        checkLevel: "provider-linked",
+        verifiedAt: telegramVerifiedAt,
+        verificationSourceUrl: "",
+    },
+    {
+        id: "pw-neet-wallah",
+        examIds: ["neet-ug", "cbse-class-12"],
+        name: "NEET Wallah · PW",
+        provider: "Physics Wallah",
+        url: "https://t.me/neetwallahpw",
+        description: "PW's NEET-focused Telegram channel, linked in PW's own lecture descriptions.",
+        isOfficial: true,
+        verified: true,
+        isPublic: true,
+        checkLevel: "provider-linked",
+        verifiedAt: telegramVerifiedAt,
+        verificationSourceUrl: "",
+    },
+    {
+        id: "pw-vidyapeeth-12-jee",
+        examIds: ["jee-main", "cbse-class-12"],
+        name: "PW Vidyapeeth · Class 12 JEE",
+        provider: "Physics Wallah (Vidyapeeth)",
+        url: "https://t.me/Pwvidyapeethclass12jee",
+        description: "Public channel with PW Vidyapeeth Class 12 JEE updates and PW NSAT scholarship-test notices.",
+        isOfficial: false,
+        verified: true,
+        isPublic: true,
+        checkLevel: "page",
+        verifiedAt: telegramVerifiedAt,
+        verificationSourceUrl: "https://t.me/s/Pwvidyapeethclass12jee",
+    },
+    {
+        id: "pw-foundation",
+        examIds: ["cbse-class-10"],
+        name: "PW Foundation · Class 10",
+        provider: "Physics Wallah",
+        url: "https://t.me/foundationwallah",
+        description: "Public channel carrying PW's Udaan batch announcements for Class 10 (PW links on the page).",
+        isOfficial: false,
+        verified: true,
+        isPublic: true,
+        checkLevel: "page",
+        verifiedAt: telegramVerifiedAt,
+        verificationSourceUrl: "https://t.me/s/foundationwallah",
+    },
+    {
+        id: "competishun-neet",
+        examIds: ["neet-ug"],
+        name: "Competishun · NEET",
+        provider: "Competishun",
+        url: "https://t.me/Competishun_NEET",
+        description: "Competishun's NEET channel, linked in its own NEET video descriptions.",
+        isOfficial: true,
+        verified: true,
+        isPublic: true,
+        checkLevel: "provider-linked",
+        verifiedAt: telegramVerifiedAt,
+        verificationSourceUrl: "",
+    },
+    {
+        id: "drishti-ias-english",
+        examIds: ["upsc-cse"],
+        name: "Drishti IAS · English",
+        provider: "Drishti IAS",
+        url: "https://t.me/drishtiiasenglish",
+        description: "Official Drishti IAS English channel: UPSC practice PDFs, Mains-ready content and updates.",
+        isOfficial: true,
+        verified: true,
+        isPublic: true,
+        checkLevel: "page",
+        verifiedAt: telegramVerifiedAt,
+        verificationSourceUrl: "https://t.me/s/drishtiiasenglish",
+    },
+];
+function filterVerifiedTelegram(examId, subjectId) {
+    return verifiedTelegramChannels.filter(link => link.verified && link.isPublic && (!examId || link.examId === examId || (link.examIds && link.examIds.includes(examId))) && (!subjectId || !link.subjectId || link.subjectId === subjectId));
+}
+// More public study apps. Direct Play links are used only where the package page was confirmed;
+// otherwise a Play Store search link is used so the link always works.
+const studyAppsVerifiedAt = "2026-11-15";
+const playApp = id => `https://play.google.com/store/apps/details?id=${id}`;
+const playSearch = q => `https://play.google.com/store/search?q=${encodeURIComponent(q)}&c=apps`;
+const studyApps = [
+    { id: "app-pw", examIds: ["jee-main", "neet-ug", "cbse-class-12", "cbse-class-10", "upsc-cse", "ssc-cgl"], name: "PW – Physics Wallah", provider: "Physics Wallah", url: playApp("xyz.penpencil.physicswala"), direct: true, description: "Lectures, notes, DPPs and tests for school boards, JEE, NEET, UPSC and SSC." },
+    { id: "app-unacademy", examIds: ["jee-main", "neet-ug", "upsc-cse"], name: "Unacademy: Learn & Crack Exams", provider: "Unacademy", url: playApp("com.unacademyapp"), direct: true, description: "Live and recorded classes for UPSC CSE, IIT JEE and NEET UG." },
+    { id: "app-vedantu", examIds: ["jee-main", "neet-ug", "cbse-class-10", "cbse-class-12"], name: "Vedantu | JEE-NEET, Class 1-12", provider: "Vedantu", url: "https://play.google.com/store/apps/developer?id=Vedantu", direct: true, description: "Live classes and practice for school boards, JEE and NEET (opens Vedantu's Play page)." },
+    { id: "app-khan", examIds: ["cbse-class-10", "cbse-class-12", "jee-main", "neet-ug"], name: "Khan Academy", provider: "Khan Academy", url: playApp("org.khanacademy.android"), direct: true, description: "Free concept lessons in maths and science to strengthen basics." },
+    { id: "app-diksha", examIds: ["cbse-class-10", "cbse-class-12"], name: "DIKSHA", provider: "Government of India", url: playSearch("DIKSHA"), direct: false, description: "Government learning platform with textbook-linked (NCERT/CBSE) content." },
+    { id: "app-mathongo", examIds: ["jee-main"], subjectIds: ["mathematics"], name: "MathonGo", provider: "MathonGo", url: playSearch("MathonGo"), direct: false, description: "Maths lectures and practice for JEE." },
+    { id: "app-marks", examIds: ["jee-main", "neet-ug"], name: "MARKS: IIT JEE & NEET Prep", provider: "Marks", url: playSearch("MARKS IIT JEE NEET Prep"), direct: false, description: "Chapter-wise practice and PYQs for JEE and NEET." },
+    { id: "app-anki-neet", examIds: ["neet-ug"], subjectIds: ["biology", "chemistry"], name: "AnkiDroid Flashcards", provider: "Open-source", url: playSearch("AnkiDroid Flashcards"), direct: false, description: "Spaced-repetition flashcards for NCERT facts, diagrams and reactions." },
+    { id: "app-testbook", examIds: ["ssc-cgl", "upsc-cse"], name: "Testbook", provider: "Testbook", url: playApp("com.testbook.tbapp"), direct: true, description: "Mock tests and previous-year papers for government exams." },
+    { id: "app-adda247", examIds: ["ssc-cgl"], name: "Adda247", provider: "Adda247", url: playSearch("Adda247"), direct: false, description: "Courses, quizzes and test series for SSC and other government exams." },
+    { id: "app-anki-upsc", examIds: ["upsc-cse", "ssc-cgl"], name: "AnkiDroid Flashcards", provider: "Open-source", url: playSearch("AnkiDroid Flashcards"), direct: false, description: "Flashcards for static facts, vocabulary and revision." },
+    { id: "app-sololearn", examIds: ["coding-foundations"], subjectIds: ["programming", "web-development"], name: "Sololearn", provider: "Sololearn", url: playSearch("Sololearn"), direct: false, description: "Bite-sized coding lessons and practice in many languages." },
+    { id: "app-mimo", examIds: ["coding-foundations"], subjectIds: ["programming", "web-development"], name: "Mimo", provider: "Mimo", url: playSearch("Mimo learn coding"), direct: false, description: "Daily short coding lessons for Python, HTML, JavaScript and more." },
+    { id: "app-proghub", examIds: ["coding-foundations"], subjectIds: ["programming"], name: "Programming Hub", provider: "Programming Hub", url: playSearch("Programming Hub learn to code"), direct: false, description: "Learn programming basics with examples you can run on your phone." },
+    { id: "app-programiz", examIds: ["coding-foundations"], subjectIds: ["programming", "data-structures"], name: "Programiz", provider: "Programiz", url: playSearch("Programiz learn to code"), direct: false, description: "Structured programming courses with practice." },
+];
+function filterStudyApps(examId, subjectId) {
+    return studyApps.filter(app => (!examId || app.examIds.includes(examId)) && (!subjectId || !app.subjectIds || app.subjectIds.includes(subjectId)));
+}
+const DEMO_STORAGE_KEY = "studypilot.demo.v1";
+function localDateKey(date) {
+    return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
+}
+function createDemoState(now = new Date()) {
+    return {
+        profile: {
+            id: "local-user", displayName: "", examId: "", classLevel: "", targetDate: "", dailyMinutes: 120,
+            timezone: Intl.DateTimeFormat().resolvedOptions().timeZone || "Asia/Kolkata",
+            balanceByStrength: true, subjectConfidence: {}, restDays: [], onboarded: false,
+        },
+        topicScores: [], tasks: [], attempts: [], completedTaskIds: [],
+        selectedExamId: "", selectedSubjectId: "",
+        prefs: { theme: "system", accent: "teal", textSize: 100, reduceMotion: false },
+        realProgress: true, planV: 2,
+        updatedAt: now.toISOString(),
+    };
+}
+function rebuildDemoPlan(state, now = new Date()) {
+    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    const end = state.profile.targetDate || localDateKey(addDays(today, 42));
+    const examTopics = topicsForExam(state.profile.examId);
+    const scores = state.topicScores.filter(score => score.examId === state.profile.examId);
+    const days = buildRoadmap({
+        examId: state.profile.examId,
+        targetDate: end,
+        dailyMinutes: state.profile.dailyMinutes,
+        topics: examTopics,
+        scores,
+        balanceByStrength: state.profile.balanceByStrength,
+        subjectConfidence: state.profile.subjectConfidence,
+        startDate: localDateKey(today),
+    });
+    const todayKey = localDateKey(today);
+    const tkey = task => `${task.date}|${task.type}|${task.topicId ?? task.title}`;
+    const kept = new Set(state.tasks.filter(task => task.date >= todayKey && task.status === "completed").map(tkey));
+    const rest = new Set(state.profile.restDays ?? []);
+    const fresh = days.flatMap(day => day.tasks).filter(task => !rest.has(new Date(task.date + "T12:00:00").getDay())).map(task => kept.has(tkey(task)) ? { ...task, status: "completed" } : task);
+    const allTasks = [...state.tasks.filter(task => task.date < todayKey), ...fresh];
+    return {
+        ...state,
+        tasks: allTasks,
+        completedTaskIds: allTasks.filter(task => task.status === "completed").map(task => task.id),
+        selectedExamId: state.profile.examId,
+        selectedSubjectId: subjectsForExam(state.profile.examId)[0]?.id ?? "",
+        updatedAt: now.toISOString(),
+    };
+}
+function createDemoPlan(profile, scores, now = new Date()) {
+    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    return buildRoadmap({
+        examId: profile.examId,
+        targetDate: profile.targetDate || localDateKey(addDays(today, 42)),
+        dailyMinutes: profile.dailyMinutes,
+        topics: topicsForExam(profile.examId),
+        scores: scores.filter(score => score.examId === profile.examId),
+        balanceByStrength: profile.balanceByStrength,
+        subjectConfidence: profile.subjectConfidence,
+        startDate: localDateKey(today),
+    });
+}
+function loadDemoState() {
+    if (typeof window === "undefined")
+        return createDemoState();
+    try {
+        const raw = window.localStorage.getItem(DEMO_STORAGE_KEY);
+        if (!raw)
+            return createDemoState();
+        const saved = JSON.parse(raw);
+        const examId = String(saved.profile?.examId ?? "");
+        if (!examCatalog.some(exam => exam.id === examId) || !Array.isArray(saved.topicScores) || !Array.isArray(saved.tasks)) {
+            return createDemoState();
+        }
+        return {
+            ...createDemoState(),
+            ...saved,
+            profile: { ...createDemoState().profile, ...saved.profile },
+            attempts: Array.isArray(saved.attempts) ? saved.attempts.slice(-30) : createDemoState().attempts,
+            completedTaskIds: Array.isArray(saved.completedTaskIds) ? saved.completedTaskIds : [],
+        };
+    }
+    catch {
+        return createDemoState();
+    }
+}
+function saveDemoState(state) {
+    if (typeof window === "undefined")
+        return false;
+    try {
+        window.localStorage.setItem(DEMO_STORAGE_KEY, JSON.stringify({ ...state, updatedAt: new Date().toISOString() }));
+        return true;
+    }
+    catch {
+        return false;
+    }
+}
+function resetDemoState() {
+    if (typeof window !== "undefined")
+        window.localStorage.removeItem(DEMO_STORAGE_KEY);
+    return createDemoState();
+}
+function calculateStreak(tasks, now = new Date()) {
+    const completedDates = new Set(tasks.filter(task => task.status === "completed").map(task => task.date));
+    let streak = 0;
+    let cursor = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    while (completedDates.has(localDateKey(cursor))) {
+        streak += 1;
+        cursor = addDays(cursor, -1);
+    }
+    return streak;
+}
+window.SP={calculateStreak,examCatalog,subjectsForExam,topicsForExam,createDemoState,rebuildDemoPlan,freeTestSeries,filterVerifiedTelegram,filterStudyApps};
+
+</script>
+<script>
+(function(){
+const SP=window.SP,$=s=>document.querySelector(s);
+const AK="studypilot.accounts.v1",SK="studypilot.session.v1",LEGACY="studypilot.user.v1";let mem=null,session=null;
+try{localStorage.removeItem("studypilot.demo.v1");localStorage.removeItem("studypilot.theme");session=localStorage.getItem(SK)}catch(e){}
+const keyFor=e=>LEGACY+":"+e;
+function accounts(){try{return JSON.parse(localStorage.getItem(AK)||"{}")||{}}catch(e){return{}}}
+function load(){if(!session)return null;try{const r=localStorage.getItem(keyFor(session));if(r){let o=JSON.parse(r);if(o&&o.profile){if(o.profile.onboarded&&o.planV!==2){try{o=SP.rebuildDemoPlan(o);o.planV=2}catch(e){}}return o}}}catch(e){}return mem}
+function persist(s){if(!session)return;mem=s;try{localStorage.setItem(keyFor(session),JSON.stringify(s))}catch(e){}}
+const DEF_PREFS={theme:"system",accent:"teal",textSize:100,reduceMotion:false};
+let state=load()||SP.createDemoState();state.prefs={...DEF_PREFS,...state.prefs};persist(state);
+const ACC={teal:{n:"Teal",a:"#21b6a8",sl:"#168b80",sd:"#56d3c5",bl:"#e5f6f2",bd:"#173d3c",h:"#143a3e"},blue:{n:"Blue",a:"#3b82f6",sl:"#1d63d6",sd:"#7fb0ff",bl:"#e6effe",bd:"#17304f",h:"#17325c"},violet:{n:"Violet",a:"#8b5cf6",sl:"#6d3fd6",sd:"#b79cff",bl:"#efe9fe",bd:"#2a2050",h:"#2b1f5c"},rose:{n:"Rose",a:"#ec4899",sl:"#c2257a",sd:"#f58cc0",bl:"#fde8f2",bd:"#4a1c36",h:"#5a1f3f"},orange:{n:"Orange",a:"#f97316",sl:"#c2570c",sd:"#fdae6b",bl:"#fff0e3",bd:"#47260f",h:"#5a2d0e"},green:{n:"Green",a:"#22a559",sl:"#17803f",sd:"#6fd89a",bl:"#e4f6ea",bd:"#163a24",h:"#14402a"}};
+const dq=window.matchMedia?matchMedia("(prefers-color-scheme: dark)"):null;
+function resolveTheme(){const t=state.prefs.theme;return t==="system"?(dq&&dq.matches?"dark":"light"):t}
+function applyPrefs(){const P=state.prefs,th=resolveTheme(),c=ACC[P.accent]||ACC.teal,r=document.documentElement,d=th==="dark",set=(k,v)=>r.style.setProperty(k,v);
+ r.dataset.theme=th;r.dataset.motion=P.reduceMotion?"reduce":"";r.style.fontSize=P.textSize+"%";
+ set("--accent",c.a);set("--pilot",c.a);set("--accent-strong",d?c.sd:c.sl);set("--pilot-strong",d?c.sd:c.sl);set("--accent-soft",d?c.bd:c.bl);set("--pilot-surface",d?c.bd:c.bl);set("--hero",c.h)}
+applyPrefs();
+if(dq&&dq.addEventListener)dq.addEventListener("change",()=>{if(state.prefs.theme==="system"){applyPrefs();render()}});
+const setPref=(k,v)=>{state={...state,prefs:{...state.prefs,[k]:v}};persist(state);applyPrefs();render()};
+const ic=(n,s=16,c="")=>`<i data-lucide="${n}" class="${c}" style="width:${s}px;height:${s}px"></i>`;
+const ldk=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const today=()=>ldk(new Date());
+const tomorrow=(n=1)=>ldk(new Date(Date.now()+n*864e5));
+const dateLabel=new Intl.DateTimeFormat("en-IN",{weekday:"long",month:"long",day:"numeric"}).format(new Date());
+const fmt=v=>new Intl.DateTimeFormat("en-IN",{weekday:"short",month:"short",day:"numeric"}).format(new Date(v+"T12:00:00"));
+const apply=s=>{state=s;persist(s);render()};
+function topicProgress(opts={}){
+ const m=new Map(),T=today();
+ state.tasks.forEach(t=>{if(!t.topicId||(opts.dueOnly&&t.date>T))return;
+  const e=m.get(t.topicId)||{topicId:t.topicId,topicName:t.topicName,total:0,done:0};
+  e.total++;if(t.status==="completed")e.done++;m.set(t.topicId,e)});
+ return [...m.values()].map(e=>({...e,pct:Math.round(e.done/e.total*100)}));
+}
+const toggle=(id,done)=>apply({...state,tasks:state.tasks.map(t=>t.id===id?{...t,status:done?"completed":"pending"}:t),completedTaskIds:done?[...new Set([...state.completedTaskIds,id])]:state.completedTaskIds.filter(i=>i!==id)});
+const nav=[["dashboard","Today","layout-dashboard"],["roadmap","Roadmap","map"],["library","Study library","book-open"],["settings","Settings","settings"]];
+const UI={authMode:"signin",gmailOnly:false,authErr:"",authEmail:"",authBusy:false,confirmReset:false,obErr:"",editName:false,showSettings:false,openDays:{},examId:null,subjectId:null,topicId:null};
+const cbse=new Set(["cbse-class-10","cbse-class-12"]);
+function route(){if(!session)return"login";if(!state.profile.onboarded)return"onboarding";const h=location.hash.slice(1);return["dashboard","roadmap","library","settings"].includes(h)?h:"dashboard"}
+
+function dashboard(){
+ const tasks=state.tasks.filter(t=>t.date===today());
+ const done=tasks.filter(t=>t.status==="completed").length;
+ const mins=tasks.reduce((s,t)=>s+t.estimatedMinutes,0);
+ const exam=SP.examCatalog.find(e=>e.id===state.profile.examId)?.name??"Choose your path";
+ const revisit=topicProgress({dueOnly:true}).filter(e=>e.pct<100).sort((a,b)=>a.pct-b.pct||b.total-a.total).slice(0,5);
+ const streak=SP.calculateStreak(state.tasks);
+ return `<div class="min-h-screen bg-[#f3f7f6] text-[#17373c]">
+ <aside class="fixed inset-y-0 left-0 hidden w-[226px] border-r border-[#dfe9e6] bg-white px-5 py-6 lg:block"><a href="#dashboard" class="font-display text-xl font-extrabold text-[#12383c] no-underline">✳ StudyPilot</a><p class="mt-2 text-xs text-slate-500">Your steady study co-pilot</p><nav class="mt-10 space-y-1">${nav.map(([h,l,i])=>`<a href="#${h}" class="flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-semibold no-underline ${h==="dashboard"?"bg-[#e5f6f2] text-[#137d75]":"text-slate-500 hover:bg-slate-50"}">${ic(i,17)}${l}</a>`).join("")}</nav><div class="absolute bottom-6 left-5 right-5 rounded-2xl bg-[#f3f8f6] p-4"><p class="truncate text-xs font-bold">${esc(session)}</p><p class="mt-1 text-[11px] leading-5 text-slate-500">Your progress stays in this browser only.</p><a href="#settings" class="mt-3 inline-flex items-center gap-2 text-xs font-bold text-[#17877e] no-underline">${ic("settings",13)} Settings</a><button data-act="signout" class="mt-2 inline-flex items-center gap-2 text-xs font-bold text-slate-500">${ic("log-out",13)} Sign out</button></div></aside>
+ <main class="mx-auto max-w-[1280px] px-5 pb-24 pt-6 sm:px-8 lg:ml-[226px] lg:px-10 lg:py-9"><header class="flex items-center justify-between"><div><p class="text-xs font-semibold text-slate-500">${dateLabel}</p><h1 class="mt-1 font-display text-2xl font-extrabold tracking-tight sm:text-3xl">Good to see you, ${esc(state.profile.displayName||"Learner")}.</h1>${UI.editName?`<div class="mt-2 flex flex-wrap items-center gap-2"><input id="nameInput" data-name value="${esc(state.profile.displayName)}" maxlength="30" placeholder="Your name" aria-label="Your name" class="w-48 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm"><button data-act="savename" class="rounded-lg bg-[#143a3e] px-3 py-2 text-xs font-bold text-white">Save</button><button data-act="cancelname" class="px-2 py-2 text-xs font-bold text-slate-500">Cancel</button></div>`:`<button data-act="editname" class="mt-1 inline-flex items-center gap-1 text-xs font-bold text-[#168b80]">${ic("pencil",12)} ${state.profile.displayName?"Change name":"Set your name"}</button>`}<p class="mt-1 text-sm text-slate-500">A small, focused session is still progress.</p></div><div class="flex gap-2"><button data-act="theme" aria-label="Toggle theme" class="rounded-xl border border-slate-200 bg-white p-2.5">${ic(resolveTheme()==="dark"?"sun":"moon",17)}</button><a href="#dashboard" aria-label="Back to home" class="rounded-xl border border-slate-200 bg-white p-2.5 text-slate-600">${ic("home",17)}</a></div></header>
+ <div class="mt-7 flex flex-wrap items-center gap-2"><span class="rounded-full bg-white px-3 py-1.5 text-xs font-bold text-[#34746d]">${exam}</span><span class="rounded-full px-3 py-1.5 text-xs font-bold bg-amber-50 text-amber-800">Saved on this device</span></div>
+ <section class="mt-6 grid gap-4 sm:grid-cols-3"><article class="rounded-2xl bg-[#143a3e] p-5 text-white"><div class="flex items-center justify-between"><span class="text-xs text-white/70">Today’s progress</span>${ic("circle-check",17,"text-[#64d2bb]")}</div><p class="mt-3 font-display text-3xl font-extrabold">${done}<span class="text-lg text-white/50"> / ${tasks.length}</span></p><div class="mt-3 h-1.5 rounded-full bg-white/15"><div class="h-full rounded-full bg-[#52c9b3]" style="width:${tasks.length?Math.round(done/tasks.length*100):0}%"></div></div></article><article class="rounded-2xl border border-[#e1ebe8] bg-white p-5"><span class="text-xs text-slate-500">Planned focus</span><p class="mt-3 flex items-center gap-2 font-display text-3xl font-extrabold">${ic("clock-3",22,"text-[#168f85]")}${Math.floor(mins/60)}h ${mins%60}m</p><p class="mt-1 text-xs text-slate-500">A flexible plan, one task at a time</p></article><article class="rounded-2xl border border-[#e1ebe8] bg-white p-5"><span class="text-xs text-slate-500">Study rhythm</span><p class="mt-3 flex items-center gap-2 font-display text-3xl font-extrabold">${ic("flame",22,"text-amber-500")}${streak} days</p><p class="mt-1 text-xs text-slate-500">Keep showing up for your goals</p></article></section>
+ <div class="mt-6 grid gap-6 xl:grid-cols-[1.4fr_.8fr]"><section class="rounded-2xl border border-[#e1ebe8] bg-white p-5 sm:p-6"><div class="flex items-start justify-between"><div><p class="text-xs font-bold uppercase tracking-wider text-[#198b80]">Your daily plan</p><h2 class="mt-1 font-display text-xl font-extrabold">One useful step at a time</h2></div>${ic("sparkles",19,"text-[#1ba293]")}</div>${tasks.length?`<div class="mt-5 space-y-3">${tasks.map(t=>`<label class="flex cursor-pointer items-center gap-3 rounded-xl border border-[#e6eeeb] p-4 hover:bg-[#f8fbfa]"><input type="checkbox" data-task="${t.id}" ${t.status==="completed"?"checked":""} class="h-4 w-4 accent-[#15998e]"><span class="min-w-0 flex-1"><span class="block text-sm font-bold ${t.status==="completed"?"text-slate-400 line-through":"text-[#1b3c40]"}">${t.title}</span><span class="mt-1 block text-xs text-slate-500">${t.estimatedMinutes} min · ${t.type}${t.questionCount?` · ${t.questionCount} questions`:""}</span></span>${ic("play",15,"text-[#168e84]")}</label>`).join("")}</div>`:`<div class="mt-5 rounded-xl bg-[#f7faf9] p-5 text-sm text-slate-600">${(state.profile.restDays||[]).includes(new Date().getDay())?"Today is one of your rest days. Enjoy the break, or open the study library if you feel like a little extra.":"Your plan is ready. Open the study library to choose a topic and find an explanation to practise with."}</div>`}<div class="mt-5 flex flex-wrap gap-4"><a href="#roadmap" class="inline-flex items-center gap-2 text-sm font-bold text-[#14877e] no-underline">Open full roadmap ${ic("arrow-right",15)}</a><a href="#library" class="inline-flex items-center gap-2 text-sm font-bold text-slate-500 no-underline">Study library ${ic("arrow-right",15)}</a></div></section>
+ <aside class="space-y-6"><section class="rounded-2xl border border-[#e1ebe8] bg-white p-5"><h2 class="font-display text-lg font-extrabold">Topics to revisit</h2><p class="mt-1 text-xs text-slate-500">Based on your completed tasks, lowest completion first</p><div class="mt-4 space-y-4">${revisit.length?revisit.map(s=>`<div><div class="mb-1.5 flex justify-between gap-2 text-xs"><span class="truncate font-semibold">${esc(s.topicName)}</span><span class="font-bold text-amber-700">${s.pct}%</span></div><div class="h-1.5 rounded-full bg-slate-100"><div class="h-full rounded-full bg-amber-400" style="width:${s.pct}%"></div></div><p class="mt-1 text-[10px] text-slate-400">${s.done} of ${s.total} planned tasks done</p></div>`).join(""):`<p class="rounded-xl bg-[#f7faf9] p-3 text-xs leading-5 text-slate-500">Nothing to revisit yet. Topics show up here once their planned tasks are due and not fully completed.</p>`}</div><a href="#library" class="mt-4 inline-flex text-xs font-bold text-[#14877e] no-underline">Study materials for these topics ${ic("arrow-right",14)}</a></section>
+ <section class="rounded-2xl bg-[#e5f5f1] p-5"><div class="flex gap-3"><span class="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-white text-[#168e84]">${ic("graduation-cap",18)}</span><div><h3 class="text-sm font-extrabold">Make the plan yours</h3><p class="mt-1 text-xs leading-5 text-slate-600">Set an exam, target date and study hours to shape a realistic roadmap.</p><a href="#roadmap" class="mt-3 inline-flex items-center gap-1 text-xs font-bold text-[#147c73] no-underline">Review study setup ${ic("arrow-right",13)}</a></div></div></section></aside></div>
+ <nav class="fixed inset-x-0 bottom-0 z-20 flex justify-around border-t border-[#dfe9e6] bg-white/95 px-2 py-2 backdrop-blur lg:hidden">${nav.map(([h,l,i])=>`<a href="#${h}" class="flex flex-col items-center gap-1 px-2 py-1 text-[10px] font-semibold text-slate-500 no-underline">${ic(i,18)}${l}</a>`).join("")}</nav></main></div>`;
+}
+
+// Paste your Google OAuth "Web client ID" here to enable real Google sign-in (see README).
+const GOOGLE_CLIENT_ID="";
+const G_ICON='<svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>';
+let gsiState="idle";
+function onGoogle(resp){
+ try{
+  const raw=resp.credential.split(".")[1].replace(/-/g,"+").replace(/_/g,"/"),pl=JSON.parse(decodeURIComponent(escape(atob(raw))));
+  if(pl.aud!==GOOGLE_CLIENT_ID||!pl.email||pl.email_verified!==true||pl.exp*1000<Date.now())throw new Error("bad");
+  const email=String(pl.email).toLowerCase(),acc=accounts();
+  if(!acc[email]){acc[email]={provider:"google",created:new Date().toISOString()};localStorage.setItem(AK,JSON.stringify(acc))}
+  startSession(email,pl.given_name)
+ }catch(e){UI.authErr="Google sign-in couldn’t be verified. Please try again.";render()}}
+function gsiRender(){
+ if(!GOOGLE_CLIENT_ID||gsiState==="failed")return;
+ const draw=()=>{const el=document.getElementById("g-btn");if(!el||!window.google)return;
+  google.accounts.id.initialize({client_id:GOOGLE_CLIENT_ID,callback:onGoogle});
+  google.accounts.id.renderButton(el,{type:"standard",theme:resolveTheme()==="dark"?"filled_black":"outline",size:"large",text:"continue_with",width:Math.min(340,el.clientWidth||340)})};
+ if(window.google&&window.google.accounts){draw();return}
+ if(gsiState==="loading")return;gsiState="loading";
+ const sc=document.createElement("script");sc.src="https://accounts.google.com/gsi/client";sc.async=true;
+ sc.onload=()=>{gsiState="ready";draw()};
+ sc.onerror=()=>{gsiState="failed";UI.authErr="Google sign-in couldn’t load on this page (the host may block Google’s script). Please use email instead.";render()};
+ document.head.appendChild(sc)}
+const EMAIL_RE=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+const b64=u=>btoa(String.fromCharCode(...new Uint8Array(u)));
+async function hashPw(pw,saltB64){
+ if(!(window.crypto&&crypto.subtle))throw new Error("nocrypto");
+ const salt=saltB64?Uint8Array.from(atob(saltB64),c=>c.charCodeAt(0)):crypto.getRandomValues(new Uint8Array(16));
+ const key=await crypto.subtle.importKey("raw",new TextEncoder().encode(pw),"PBKDF2",false,["deriveBits"]);
+ const bits=await crypto.subtle.deriveBits({name:"PBKDF2",salt,iterations:150000,hash:"SHA-256"},key,256);
+ return{salt:b64(salt),hash:b64(bits)}}
+function keepEmail(){const e=document.getElementById("au-email");if(e)UI.authEmail=e.value}
+function startSession(email,given){
+ session=email;try{localStorage.setItem(SK,email)}catch(e){}
+ state=load()||SP.createDemoState();state.prefs={...DEF_PREFS,...state.prefs};if(given&&!state.profile.displayName&&!state.profile.onboarded)state.profile.displayName=String(given).slice(0,30);persist(state);applyPrefs();
+ UI.authErr="";UI.authBusy=false;UI.examId=null;UI.authEmail="";location.hash="";render();window.scrollTo(0,0)}
+async function doAuth(){
+ if(UI.authBusy)return;keepEmail();
+ const email=UI.authEmail.trim().toLowerCase(),pw=(document.getElementById("au-pw")||{}).value||"",pw2=(document.getElementById("au-pw2")||{}).value||"";
+ const fail=m=>{UI.authErr=m;UI.authBusy=false;render()};
+ if(!EMAIL_RE.test(email))return fail("Enter a valid email address.");
+ if(UI.gmailOnly&&!/@(gmail|googlemail)\.com$/.test(email))return fail("Please use a Gmail address (ending in @gmail.com).");
+ UI.authBusy=true;
+ try{
+  const acc=accounts();
+  if(UI.authMode==="signup"){
+   if(pw.length<8)return fail("Choose a password with at least 8 characters.");
+   if(pw!==pw2)return fail("The two passwords don’t match.");
+   if(acc[email])return fail("An account with this email already exists. Try signing in.");
+   const h=await hashPw(pw),first=Object.keys(acc).length===0;
+   acc[email]={...h,created:new Date().toISOString()};localStorage.setItem(AK,JSON.stringify(acc));
+   if(first){try{const old=localStorage.getItem(LEGACY);if(old){localStorage.setItem(keyFor(email),old);localStorage.removeItem(LEGACY)}}catch(e){}}
+   return startSession(email)}
+  const a=acc[email];
+  if(!a)return fail("No account found for this email. Create one first.");
+  if(!a.hash)return fail("This email signs in with Google. Use the Google button.");
+  const h=await hashPw(pw,a.salt);
+  if(h.hash!==a.hash)return fail("Email or password is incorrect.");
+  startSession(email)
+ }catch(e){fail(e.message==="nocrypto"?"This browser can’t secure passwords here, so sign-in isn’t available.":"Something went wrong saving your account. Check that browser storage is allowed.")}}
+function login(){
+ const su=UI.authMode==="signup",inp="mt-2 block w-full rounded-xl border border-slate-200 bg-white p-3 text-sm";
+ const tab=(m,l)=>`<button data-act="authmode" data-val="${m}" aria-pressed="${UI.authMode===m}" class="flex-1 rounded-lg px-3 py-2.5 text-xs font-bold ${UI.authMode===m?"bg-[#143a3e] text-white":"text-slate-500"}">${l}</button>`;
+ return `<main class="min-h-screen bg-[#f3f7f6] text-[#17373c]"><div class="mx-auto flex min-h-screen max-w-md flex-col justify-center px-5 py-10">
+ <p class="text-center font-display text-2xl font-extrabold">✳ StudyPilot</p><p class="mt-2 text-center text-sm text-slate-500">Your steady study co-pilot</p>
+ <section class="mt-8 rounded-2xl border border-[#e1ebe8] bg-white p-5 sm:p-6">
+  <h1 class="font-display text-2xl font-extrabold tracking-tight">${su?"Create your account":"Welcome back"}</h1>
+  <p class="mt-1 text-xs leading-5 text-slate-500">${su?"Save your plan and progress under your own sign-in.":"Sign in to pick up where you left off."}</p>
+  <div class="mt-4 flex gap-1 rounded-xl border border-slate-200 bg-slate-50 p-1">${tab("signin","Sign in")}${tab("signup","Create account")}</div>
+  ${UI.gmailOnly?`<p class="mt-4 rounded-xl bg-[#e5f6f2] p-3 text-xs font-semibold text-[#168b80]">${ic("mail",13)} Gmail address required. <button data-act="anyemail" class="font-bold underline">Use any email instead</button></p>`:""}
+  <label class="mt-4 block text-sm font-bold">${UI.gmailOnly?"Gmail address":"Email"}<input id="au-email" data-auth type="email" autocomplete="email" inputmode="email" value="${esc(UI.authEmail)}" placeholder="${UI.gmailOnly?"you@gmail.com":"you@example.com"}" class="${inp}"></label>
+  <label class="mt-4 block text-sm font-bold">Password<input id="au-pw" data-auth type="password" autocomplete="${su?"new-password":"current-password"}" placeholder="${su?"At least 8 characters":"Your password"}" class="${inp}"></label>
+  ${su?`<label class="mt-4 block text-sm font-bold">Confirm password<input id="au-pw2" data-auth type="password" autocomplete="new-password" placeholder="Type it again" class="${inp}"></label>`:""}
+  ${UI.authErr?`<p role="alert" class="mt-4 text-xs font-bold text-[#d04f46]">${esc(UI.authErr)}</p>`:""}
+  <button data-act="authsubmit" ${UI.authBusy?"disabled":""} class="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#143a3e] px-4 py-3.5 text-sm font-bold text-white disabled:opacity-60">${UI.authBusy?"Please wait…":(su?"Create account":"Sign in")}</button>
+  ${UI.gmailOnly?"":`<div class="my-4 flex items-center gap-3 text-[11px] font-semibold uppercase tracking-wider text-slate-400"><span class="h-px flex-1 bg-slate-200"></span>or<span class="h-px flex-1 bg-slate-200"></span></div>${GOOGLE_CLIENT_ID&&gsiState!=="failed"?`<div id="g-btn" class="flex min-h-[44px] w-full justify-center"></div>`:`<button data-act="google" class="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-bold text-slate-800">${G_ICON} Continue with Google</button>`}<button data-act="gmail" class="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-bold text-slate-800">${ic("mail",16)} Use a Gmail address</button>`}
+ </section>
+ <p class="mt-4 text-center text-[11px] leading-5 text-slate-500">Accounts live only in this browser: passwords are hashed, nothing is sent to a server, and there is no password recovery or syncing between devices. “Use a Gmail address” checks the address format only; it does not connect to Google.</p>
+ </div></main>`}
+
+function planSettings(){
+ const p=state.profile,subs=SP.subjectsForExam(p.examId),opts=[30,45,60,90,120,180,240,360,480];
+ const days=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+ return `<section class="rounded-2xl border border-[#dce9e5] bg-white p-5"><div class="mb-5 grid gap-4 sm:grid-cols-2"><label class="text-sm font-bold">Exam / path<select data-set="exam" class="mt-2 block w-full rounded-xl border border-slate-200 bg-white p-3 text-sm">${SP.examCatalog.map(e=>`<option value="${e.id}" ${e.id===p.examId?"selected":""}>${esc(e.name)}</option>`).join("")}</select></label><label class="text-sm font-bold">Target date<input type="date" data-set="target" value="${p.targetDate||""}" min="${tomorrow(1)}" class="mt-2 block w-full rounded-xl border border-slate-200 bg-white p-3 text-sm"></label></div><div class="grid gap-5 md:grid-cols-[220px_1fr]"><label class="text-sm font-bold">Daily time<select data-set="daily" class="mt-2 block w-full rounded-xl border border-slate-200 bg-white p-3 text-sm">${opts.map(v=>`<option value="${v}" ${v===p.dailyMinutes?"selected":""}>${v<60?v+" minutes":(v/60)+" hour"+(v>60?"s":"")}</option>`).join("")}</select><span class="mt-2 block text-xs font-normal text-slate-500">New settings rebuild today onward. Earlier dates remain history.</span></label><div><label class="flex items-center gap-3 text-sm font-bold"><input type="checkbox" data-set="balance" ${p.balanceByStrength?"checked":""} class="h-4 w-4 accent-[#15998e]"> Balance by strengths</label><div class="mt-3 grid gap-3 sm:grid-cols-2">${subs.map(s=>{const v=p.subjectConfidence?.[s.id]??3;return `<label class="rounded-xl bg-[#f7faf9] p-3 text-xs font-bold">${s.name}<span class="mt-2 flex items-center gap-2"><span class="text-slate-400">1</span><input type="range" min="1" max="5" value="${v}" data-conf="${s.id}" class="w-full accent-[#15998e]"><span class="text-slate-400">5</span><strong class="w-4 text-right text-[#168b80]">${v}</strong></span></label>`}).join("")}</div></div></div></section>`.replace('<div class="grid gap-5 md:grid-cols-[220px_1fr]">',`<div class="mb-5"><p class="text-sm font-bold">Rest days</p><p class="mt-1 text-xs text-slate-500">No tasks are planned on these weekdays.</p><div class="mt-2 flex flex-wrap gap-2">${days.map((d,i)=>`<label class="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-bold"><input type="checkbox" data-rest="${i}" ${(p.restDays||[]).includes(i)?"checked":""} class="h-4 w-4 accent-[#15998e]">${d}</label>`).join("")}</div></div><div class="grid gap-5 md:grid-cols-[220px_1fr]">`);
+}
+function seg(key,items,cur){return `<div class="mt-2 flex flex-wrap gap-2">${items.map(([v,l])=>`<button data-pref="${key}" data-val="${v}" aria-pressed="${String(cur)===String(v)}" class="rounded-xl px-4 py-2.5 text-xs font-bold ${String(cur)===String(v)?"bg-[#143a3e] text-white":"border border-slate-200 bg-white text-slate-600"}">${l}</button>`).join("")}</div>`}
+function settings(){
+ const P=state.prefs,pr=state.profile,card="rounded-2xl border border-[#e1ebe8] bg-white p-5 sm:p-6",h="font-display text-lg font-extrabold";
+ return `<main class="min-h-screen bg-[#f3f7f6] text-[#17373c]"><div class="mx-auto max-w-3xl px-5 pb-28 pt-8 sm:px-8">
+ <a href="#dashboard" class="inline-flex items-center gap-2 text-sm font-semibold text-slate-500 no-underline">${ic("arrow-left",16)} Back to today</a>
+ <p class="mt-7 text-xs font-bold uppercase tracking-widest text-[#168b80]">Settings</p><h1 class="mt-2 font-display text-3xl font-extrabold tracking-tight">Make StudyPilot yours.</h1>
+ <section class="mt-6 ${card}"><h2 class="${h}">Profile</h2><label class="mt-3 block text-sm font-bold">Your name<input data-profname value="${esc(pr.displayName)}" maxlength="30" placeholder="What should we call you?" class="mt-2 block w-full rounded-xl border border-slate-200 bg-white p-3 text-sm"></label></section>
+ <section class="mt-6 ${card}"><h2 class="${h}">Account</h2><p class="mt-1 text-xs text-slate-500">Signed in as</p><p class="mt-1 break-all text-sm font-bold">${esc(session)}</p><button data-act="signout" class="mt-4 inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-xs font-bold text-slate-600">${ic("log-out",14)} Sign out</button></section>
+ <section class="mt-6 ${card}"><h2 class="${h}">Appearance</h2>
+  <p class="mt-4 text-sm font-bold">Theme</p>${seg("theme",[["light","Light"],["dark","Dark"],["system","System"]],P.theme)}
+  <p class="mt-5 text-sm font-bold">Accent colour</p><div class="mt-2 flex flex-wrap gap-3">${Object.entries(ACC).map(([k,c])=>`<button data-pref="accent" data-val="${k}" aria-label="${c.n}" title="${c.n}" aria-pressed="${P.accent===k}" class="h-9 w-9 rounded-full" style="background:${c.a};${P.accent===k?`box-shadow:0 0 0 3px var(--page),0 0 0 5px ${c.a}`:""}"></button>`).join("")}</div>
+  <p class="mt-5 text-sm font-bold">Text size</p>${seg("textSize",[[90,"Small"],[100,"Default"],[112,"Large"],[125,"Extra large"]],P.textSize)}
+  <label class="mt-5 flex items-center gap-3 text-sm font-bold"><input type="checkbox" data-pref-check="reduceMotion" ${P.reduceMotion?"checked":""} class="h-4 w-4 accent-[#15998e]"> Reduce motion</label></section>
+ <div class="mt-6"><h2 class="${h} mb-3">Study plan</h2>${planSettings()}</div>
+ <section class="mt-6 ${card}"><h2 class="${h}">Your data</h2><p class="mt-1 text-xs leading-5 text-slate-500">Everything is saved only in this browser. Resetting removes your name, plan, progress and settings and starts fresh.</p>
+  ${UI.confirmReset?`<div class="mt-4 flex flex-wrap items-center gap-3"><span class="text-sm font-bold text-[#d04f46]">Delete everything?</span><button data-act="resetall" class="rounded-xl bg-[#d04f46] px-4 py-2.5 text-xs font-bold text-white">Yes, delete all</button><button data-act="cancelreset" class="px-3 py-2.5 text-xs font-bold text-slate-500">Cancel</button></div>`:`<button data-act="askreset" class="mt-4 inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-xs font-bold text-slate-600">${ic("rotate-ccw",14)} Reset all data</button>`}</section>
+ </div>${mobileNav("settings")}</main>`}
+function mobileNav(cur){return `<nav class="fixed inset-x-0 bottom-0 z-20 flex justify-around border-t border-[#dfe9e6] bg-white/95 px-2 py-2 backdrop-blur lg:hidden">${nav.map(([h,l,i])=>`<a href="#${h}" class="flex flex-col items-center gap-1 px-2 py-1 text-[10px] font-semibold no-underline ${h===cur?"text-[#168b80]":"text-slate-500"}">${ic(i,18)}${l}</a>`).join("")}</nav>`}
+function onboarding(){
+ const inp="mt-2 block w-full rounded-xl border border-slate-200 bg-white p-3 text-sm",min=tomorrow(1),def=tomorrow(60);
+ return `<main class="min-h-screen bg-[#f3f7f6] text-[#17373c]"><div class="mx-auto max-w-xl px-5 py-10 sm:py-14"><div class="flex items-center justify-between"><p class="font-display text-xl font-extrabold">✳ StudyPilot</p><button data-act="theme" aria-label="Toggle theme" class="rounded-xl border border-slate-200 bg-white p-2.5">${ic(resolveTheme()==="dark"?"sun":"moon",17)}</button></div>
+ <h1 class="mt-10 font-display text-3xl font-extrabold tracking-tight">Welcome! Let’s set up your plan.</h1><p class="mt-3 text-sm leading-6 text-slate-600">Four quick choices. You can change any of them later in Settings.</p>
+ <section class="mt-6 space-y-5 rounded-2xl border border-[#e1ebe8] bg-white p-5 sm:p-6">
+  <label class="block text-sm font-bold">Your name (optional)<input id="ob-name" maxlength="30" placeholder="What should we call you?" class="${inp}"></label>
+  <label class="block text-sm font-bold">Exam / path<select id="ob-exam" class="${inp}"><option value="">Choose one…</option>${SP.examCatalog.map(e=>`<option value="${e.id}">${esc(e.name)}</option>`).join("")}</select></label>
+  <label class="block text-sm font-bold">Target date<input id="ob-date" type="date" value="${def}" min="${min}" class="${inp}"></label>
+  <label class="block text-sm font-bold">Daily study time<select id="ob-daily" class="${inp}">${[30,45,60,90,120,180,240,360,480].map(v=>`<option value="${v}" ${v===120?"selected":""}>${v<60?v+" minutes":(v/60)+" hour"+(v>60?"s":"")}</option>`).join("")}</select></label>
+  ${UI.obErr?`<p class="text-xs font-bold text-[#d04f46]">${esc(UI.obErr)}</p>`:""}
+  <button data-act="start" class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#143a3e] px-4 py-3.5 text-sm font-bold text-white">Start my plan ${ic("arrow-right",16)}</button></section></div></main>`}
+
+const CONF_LABEL=["","Needs a lot of work","Still building","Fairly comfortable","Confident","Very strong"];
+function confidenceMeter(){
+ const p=state.profile,subs=SP.subjectsForExam(p.examId);
+ return `<section class="mt-7 rounded-2xl border border-[#dce9e5] bg-white p-5 sm:p-6"><div class="flex flex-wrap items-start justify-between gap-3"><div><p class="text-xs font-bold uppercase tracking-wider text-[#168b80]">Confidence meter</p><h2 class="mt-1 font-display text-xl font-extrabold">How confident are you in each subject?</h2><p class="mt-1 max-w-xl text-xs leading-5 text-slate-500">Lower confidence means more of your daily time goes to that subject. Slide to update and the plan below rebuilds instantly.</p></div><label class="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-bold"><input type="checkbox" data-set="balance" ${p.balanceByStrength?"checked":""} class="h-4 w-4 accent-[#15998e]"> Balance by confidence</label></div>
+ <div class="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">${subs.map(x=>{const v=p.subjectConfidence?.[x.id]??3;return `<div class="rounded-xl bg-[#f7faf9] p-4 ${p.balanceByStrength?"":"opacity-60"}"><div class="flex items-center justify-between gap-2"><p class="text-sm font-bold">${esc(x.name)}</p><span class="rounded-full bg-[#e5f6f2] px-2.5 py-1 text-[11px] font-bold text-[#168b80]">${v}/5</span></div><div class="mt-3 flex gap-1" aria-hidden="true">${[1,2,3,4,5].map(n=>`<span class="h-2 flex-1 rounded-full ${n<=v?"bg-[#21b6a8]":"bg-slate-200"}"></span>`).join("")}</div><input type="range" min="1" max="5" step="1" value="${v}" data-conf="${x.id}" aria-label="${esc(x.name)} confidence" class="mt-3 w-full accent-[#15998e]"><p class="mt-1 text-[11px] font-semibold text-slate-500">${CONF_LABEL[v]}</p></div>`}).join("")}</div>
+ ${p.balanceByStrength?"":`<p class="mt-4 text-xs font-semibold text-slate-500">Balance by confidence is off, so these ratings don’t change your plan yet. Turn it on above to use them.</p>`}</section>`}
+function dailySplit(){
+ const p=state.profile,subs=SP.subjectsForExam(p.examId),T=today(),todays=state.tasks.filter(t=>t.date===T);
+ const total=todays.reduce((a,t)=>a+t.estimatedMinutes,0),names=new Set(subs.map(x=>x.name));
+ const rows=subs.map(x=>({name:x.name,m:todays.filter(t=>t.subjectName===x.name).reduce((a,t)=>a+t.estimatedMinutes,0)}));
+ const other=todays.filter(t=>!names.has(t.subjectName)).reduce((a,t)=>a+t.estimatedMinutes,0);
+ if(other)rows.push({name:"Mixed / all subjects",m:other});
+ const rest=!todays.length,isRest=(p.restDays||[]).includes(new Date().getDay());
+ return `<section class="mt-7 rounded-2xl border border-[#dce9e5] bg-white p-5 sm:p-6"><div class="flex flex-wrap items-center justify-between gap-3"><div><p class="text-xs font-bold uppercase tracking-wider text-[#168b80]">Daily split · today</p><h2 class="mt-1 font-display text-xl font-extrabold">${p.balanceByStrength?"Balanced by your confidence":"Your original focused plan"}</h2></div><span class="inline-flex items-center gap-2 rounded-full bg-[#e5f6f2] px-3 py-2 text-xs font-bold text-[#147d74]">${ic("clock-3",14)}${total||0} of ${p.dailyMinutes} min planned</span></div>
+ ${rest?`<p class="mt-5 rounded-xl bg-[#f7faf9] p-4 text-sm text-slate-600">${isRest?"Today is one of your rest days, so nothing is planned.":"No tasks are planned for today."}</p>`:`<div class="mt-5 flex flex-wrap gap-3">${rows.map(r=>`<div class="min-w-[150px] flex-1 rounded-xl bg-[#f7faf9] p-4"><p class="text-xs font-bold text-slate-500">${esc(r.name)}</p><p class="mt-2 font-display text-2xl font-extrabold">${r.m}<span class="ml-1 text-xs font-semibold text-slate-400">min</span><span class="ml-2 text-xs font-bold text-[#168b80]">${total?Math.round(r.m/total*100):0}%</span></p><div class="mt-3 h-1.5 rounded-full bg-slate-200"><div class="h-full rounded-full bg-[#21b6a8]" style="width:${total?Math.round(r.m/total*100):0}%"></div></div></div>`).join("")}</div>${rows.some(r=>r.m===0)?`<p class="mt-4 text-xs text-slate-500">Subjects at 0 min take their turn on the following days, since short days rotate through focused blocks.</p>`:""}`}</section>`}
+
+function roadmap(){
+ const T=today(),subs=SP.subjectsForExam(state.profile.examId),p=state.profile;
+ const dates=[...new Set(state.tasks.map(t=>t.date))].filter(d=>d>=T).sort().slice(0,7);
+ const days=dates.map(d=>({date:d,tasks:state.tasks.filter(t=>t.date===d)}));
+ const opts=[30,45,60,90,120,180,240,360,480];
+ return `<div class="min-h-screen bg-[#f3f7f6] text-[#17373c]"><main class="mx-auto max-w-5xl px-5 py-7 sm:px-8 sm:py-10">
+ <header class="flex flex-wrap items-start justify-between gap-4"><div><a href="#dashboard" class="inline-flex items-center gap-2 text-sm font-semibold text-slate-500 no-underline">${ic("arrow-left",16)} Back to today</a><p class="mt-7 text-xs font-bold uppercase tracking-widest text-[#168b80]">StudyPilot roadmap</p><h1 class="mt-2 font-display text-3xl font-extrabold tracking-tight">The next seven days, made clear.</h1><p class="mt-2 max-w-2xl text-sm leading-6 text-slate-500">Every subject gets a fair share of your available time. Weaker subjects receive more minutes, while short days rotate through focused 20-minute blocks.</p></div><a href="#settings" class="no-underline inline-flex items-center gap-2 rounded-xl border border-[#d7e5e2] bg-white px-4 py-3 text-sm font-bold text-[#17373c]">${ic("settings-2",16)} Plan settings</a></header>
+ 
+ ${confidenceMeter()}
+ ${dailySplit()}
+ <section class="mt-7 space-y-3">${days.map((d,i)=>{const ex=UI.openDays[d.date]??i===0;const tot=d.tasks.reduce((a,t)=>a+t.estimatedMinutes,0);const c=d.tasks.filter(t=>t.status==="completed").length;const split=[...new Set(d.tasks.map(t=>t.subjectName).filter(Boolean))].join(" · ");return `<article class="overflow-hidden rounded-2xl border border-[#dce9e5] bg-white"><button data-day="${d.date}" class="flex w-full items-center justify-between gap-4 p-5 text-left"><span><span class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#168b80]">${i===0?"Today":fmt(d.date)}${d.tasks[0]?.type==="revision"?`<span class="rounded-full bg-amber-50 px-2 py-1 text-[10px] text-amber-700">Review</span>`:""}</span><strong class="mt-1 block font-display text-lg">${split||"Study session"}</strong><span class="mt-1 block text-xs text-slate-500">${c}/${d.tasks.length} tasks complete · ${tot} minutes planned</span></span>${ic("chevron-down",19,"shrink-0 transition-transform "+(ex?"rotate-180":""))}</button>${ex?`<div class="border-t border-[#edf2f0] p-4 sm:p-5"><div class="space-y-2">${d.tasks.map(t=>`<label class="flex cursor-pointer items-center gap-3 rounded-xl border border-[#e7efec] p-3"><input type="checkbox" data-task="${t.id}" ${t.status==="completed"?"checked":""} class="h-4 w-4 accent-[#15998e]"><span class="min-w-0 flex-1"><span class="block text-sm font-bold ${t.status==="completed"?"text-slate-400 line-through":"text-[#1b3c40]"}">${t.title}</span><span class="mt-1 block text-xs text-slate-500">${t.subjectName??"All subjects"} · ${t.estimatedMinutes} min · ${t.type}</span></span>${t.status==="completed"?ic("check",16,"text-[#168b80]"):""}</label>`).join("")}</div></div>`:""}</article>`}).join("")}</section>
+ ${days.length?"":`<div class="mt-7 rounded-2xl border border-dashed border-[#cbdad7] bg-white p-8 text-center text-sm text-slate-500">Finish onboarding to build your first roadmap.</div>`}
+ <p class="mt-7 text-center text-xs text-slate-400">${ic("map",14,"mr-1 inline")}Change time or confidence above to rebuild the plan instantly.</p></main></div>`;
+}
+
+function library(){
+ if(UI.examId===null){UI.examId=state.profile.examId||"jee-main";UI.subjectId=cbse.has(UI.examId)?"":(state.selectedSubjectId||SP.subjectsForExam(UI.examId)[0]?.id||"")}
+ const examId=UI.examId,subjectId=UI.subjectId;
+ const subjects=SP.subjectsForExam(examId),all=SP.topicsForExam(examId);
+ const topics=all.filter(t=>!subjectId||t.subjectId===subjectId);
+ const topic=topics.find(t=>t.id===UI.topicId)??topics[0];
+ const mats=SP.freeTestSeries.filter(i=>i.examId===examId&&(!subjectId||!i.subjectId||i.subjectId===subjectId));
+ const chans=SP.filterVerifiedTelegram(examId,subjectId);
+ const apps=SP.filterStudyApps(examId,subjectId);
+ const prog=topic?topicProgress().find(e=>e.topicId===topic.id):null;
+ const stat=t=>({"formative-only":"Formative-only","project-map-only":"Project / map work","board-and-project":"Board + project"})[t.syllabusStatus];
+ const sel="mt-2 block w-full rounded-xl border border-slate-200 bg-white p-3 text-sm text-slate-800";
+ const yt=topic?`https://www.youtube.com/results?search_query=${encodeURIComponent(`${SP.examCatalog.find(e=>e.id===examId)?.name} ${topic.subjectName} ${topic.name} explained`)}`:"";
+ return `<main class="min-h-screen bg-[#f3f7f6] text-[#17373c]"><header class="border-b border-[#dfe9e6] bg-white"><div class="mx-auto flex max-w-6xl items-center justify-between px-5 py-4 sm:px-8"><a href="#dashboard" class="inline-flex items-center gap-2 text-sm font-bold text-[#31575a] no-underline">${ic("arrow-left",16)} StudyPilot</a><span class="rounded-full bg-[#eaf7f3] px-3 py-1.5 text-[11px] font-bold text-[#177d74]">Demo · local data</span></div></header>
+ <div class="mx-auto max-w-6xl px-5 pb-16 pt-8 sm:px-8 sm:pt-10"><div class="flex flex-col justify-between gap-5 md:flex-row md:items-end"><div><p class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[.14em] text-[#168b80]">${ic("book-open",15)} Study library</p><h1 class="mt-2 font-display text-3xl font-extrabold tracking-tight sm:text-4xl">Understand the topic. Keep the syllabus moving.</h1><p class="mt-3 max-w-2xl text-sm leading-6 text-slate-600">Find a focused video, then reinforce it with free papers and practice from curated sources. Pick one topic and use the short study loop below.</p></div><a href="#dashboard" class="inline-flex items-center gap-2 self-start rounded-xl bg-[#143a3e] px-4 py-3 text-sm font-bold text-white no-underline md:self-auto">Back to my plan ${ic("arrow-up-right",15)}</a></div>
+ <section class="mt-7 rounded-2xl border border-[#dce9e5] bg-white p-4 sm:p-5"><div class="grid gap-3 sm:grid-cols-3"><label class="text-xs font-bold text-slate-600">Exam pathway<select data-lib="exam" class="${sel}">${SP.examCatalog.map(e=>`<option value="${e.id}" ${e.id===examId?"selected":""}>${e.name}</option>`).join("")}</select></label><label class="text-xs font-bold text-slate-600">Subject<select data-lib="subject" class="${sel}"><option value="">All subjects in this syllabus</option>${subjects.map(s=>`<option value="${s.id}" ${s.id===subjectId?"selected":""}>${s.name}</option>`).join("")}</select></label><label class="text-xs font-bold text-slate-600">Syllabus topic · ${topics.length} chapters available<select data-lib="topic" class="${sel}">${topics.map(t=>`<option value="${t.id}" ${t.id===topic?.id?"selected":""}>${subjectId?t.name:t.name+" — "+t.subjectName}</option>`).join("")}</select></label></div>${cbse.has(examId)?`<p class="mt-3 text-xs leading-5 text-slate-600">Complete CBSE 2026–27 ${examId==="cbse-class-10"?"Class 10 core syllabus":"Class 12 PCM syllabus"}: ${all.length} chapters across ${subjects.length} subjects. Every listed chapter is part of the roadmap. <a class="font-bold text-[#168b80]" href="https://cbseacademic.nic.in/curriculum_2027.html" target="_blank" rel="noreferrer">See official CBSE curriculum ↗</a></p>`:""}</section>
+ ${topic?`<section class="mt-5 rounded-2xl bg-[#143a3e] p-5 text-white sm:p-6"><div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-center"><div><p class="text-xs font-bold uppercase tracking-wider text-[#7edac6]">Selected topic · ${topic.subjectName}</p><h2 class="mt-1 font-display text-2xl font-extrabold">${topic.name}</h2><p class="mt-2 max-w-2xl text-sm leading-6 text-white/75">${topic.description}</p>${stat(topic)?`<span class="mt-2 inline-flex rounded-full bg-amber-200/15 px-2.5 py-1 text-[10px] font-bold text-amber-100">${stat(topic)}</span>`:""}</div>${prog?`<div class="rounded-xl bg-white/10 px-4 py-3"><span class="text-[10px] font-semibold uppercase tracking-wide text-white/70">Your completion</span><p class="mt-1 text-lg font-extrabold">${prog.pct}% <span class="text-xs font-semibold text-[#7edac6]">${prog.done}/${prog.total} tasks</span></p></div>`:""}</div><div class="mt-5 grid gap-2 border-t border-white/15 pt-4 text-xs text-white/80 sm:grid-cols-3"><p><span class="font-bold text-white">1.</span> Watch one targeted explanation (10–25 min).</p><p><span class="font-bold text-white">2.</span> Close the video and recall the key idea.</p><p><span class="font-bold text-white">3.</span> Solve 10–15 questions, then review mistakes.</p></div></section>`:""}
+ <section class="mt-6 grid gap-6 lg:grid-cols-[1.3fr_.7fr]"><div class="space-y-6"><section class="rounded-2xl border border-[#e1ebe8] bg-white p-5 sm:p-6"><div class="flex flex-wrap items-start justify-between gap-3"><div><p class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#d04f46]">${ic("youtube",16)} Topic videos</p><h2 class="mt-1 font-display text-xl font-extrabold">Watch to understand, not just to finish.</h2><p class="mt-1 text-xs text-slate-500">YouTube search handoff · no API key configured</p></div><span class="rounded-full bg-slate-50 px-3 py-1.5 text-[10px] font-bold text-slate-500">0 of 0 results</span></div><div class="mt-5 rounded-xl bg-[#f7faf9] p-5"><p class="text-sm font-bold">Start with a focused search</p><p class="mt-1 text-xs leading-5 text-slate-500">Live API search is not configured, so this opens YouTube directly instead of showing made-up results.</p>${topic?`<a href="${yt}" target="_blank" rel="noopener noreferrer" class="mt-3 inline-flex items-center gap-2 rounded-lg bg-[#143a3e] px-3 py-2.5 text-xs font-bold text-white no-underline">${ic("search",14)} Search YouTube for ${topic.name}${ic("external-link",12)}</a>`:""}</div></section>
+ <section class="rounded-2xl border border-[#e1ebe8] bg-white p-5 sm:p-6"><div class="flex items-center gap-2">${ic("sparkles",17,"text-[#178c81]")}<div><p class="text-xs font-bold uppercase tracking-wider text-[#168b80]">Free syllabus practice</p><h2 class="mt-1 font-display text-xl font-extrabold">Turn the lesson into exam-ready recall.</h2></div></div><div class="mt-4 grid gap-3 sm:grid-cols-2">${mats.map(i=>`<a href="${i.url}" target="_blank" rel="noreferrer" class="rounded-xl border border-[#e6eeeb] p-4 no-underline transition hover:border-[#b9dcd4] hover:bg-[#f8fbfa]"><div class="flex items-center justify-between gap-2"><span class="rounded-full bg-[#edf7f4] px-2 py-1 text-[10px] font-bold text-[#24776f]">${i.isOfficial?"Official source":"Free resource"}</span>${ic("external-link",14,"text-slate-400")}</div><h3 class="mt-3 text-sm font-extrabold text-[#193b40]">${i.title}</h3><p class="mt-1 text-xs font-semibold text-slate-500">${i.provider}</p><p class="mt-2 text-xs leading-5 text-slate-500">${i.description}</p><p class="mt-3 inline-flex items-center gap-1 text-[10px] font-bold text-[#168b80]">${ic("circle-check",12)} Reviewed ${i.verifiedAt}</p></a>`).join("")}</div>${mats.length?"":`<p class="mt-4 text-sm text-slate-500">No curated papers are listed for this subject yet. Try the topic-video search above.</p>`}</section>
+ <section class="rounded-2xl border border-[#e1ebe8] bg-white p-5 sm:p-6"><div class="flex items-center gap-2">${ic("smartphone",17,"text-[#178c81]")}<div><p class="text-xs font-bold uppercase tracking-wider text-[#168b80]">Play Store</p><h2 class="mt-1 font-display text-xl font-extrabold">More apps you can refer to</h2></div></div><p class="mt-2 text-xs leading-5 text-slate-500">Matched to your exam${subjectId?" and subject":""}. Check the app's own listing for current features and pricing.</p><div class="mt-4 grid gap-3 sm:grid-cols-2">${apps.map(a=>`<a href="${a.url}" target="_blank" rel="noopener noreferrer" class="rounded-xl border border-[#e6eeeb] p-4 no-underline transition hover:border-[#b9dcd4] hover:bg-[#f8fbfa]"><div class="flex items-center justify-between gap-2"><span class="rounded-full bg-[#edf7f4] px-2 py-1 text-[10px] font-bold text-[#24776f]">${a.direct?"Open in Play Store":"Find on Play Store"}</span>${ic("external-link",14,"text-slate-400")}</div><h3 class="mt-3 text-sm font-extrabold text-[#193b40]">${a.name}</h3><p class="mt-1 text-xs font-semibold text-slate-500">${a.provider}</p><p class="mt-2 text-xs leading-5 text-slate-500">${a.description}</p></a>`).join("")}</div>${apps.length?"":`<p class="mt-4 text-sm text-slate-500">No apps are listed for this selection yet.</p>`}</section></div>
+ <aside class="space-y-6"><section class="rounded-2xl border border-[#e1ebe8] bg-white p-5"><div class="flex items-center gap-2">${ic("shield-check",17,"text-[#168b80]")}<h2 class="font-display text-lg font-extrabold">Public educator channels</h2></div><p class="mt-1 text-xs leading-5 text-slate-500">Only reviewed public links are listed. Student submissions are not shown here.</p><div class="mt-4 space-y-3">${chans.map(l=>`<a href="${l.url}" target="_blank" rel="noreferrer" class="block rounded-xl border border-[#e6eeeb] p-3 no-underline hover:bg-[#f8fbfa]"><div class="flex items-center justify-between gap-2"><span class="text-sm font-bold text-[#193b40]">${l.name}</span>${ic("external-link",13,"text-slate-400")}</div><p class="mt-1 text-xs text-slate-500">${l.description}</p><span class="mt-2 inline-flex items-center gap-1 text-[10px] font-bold text-[#168b80]">${ic("shield-check",11)} ${l.checkLevel==="provider-linked"?"Linked by the provider · not individually opened":"Public link · checked "+l.verifiedAt}</span></a>`).join("")}${chans.length?"":`<p class="rounded-xl bg-[#f7faf9] p-3 text-xs leading-5 text-slate-500">No public channel is listed for this exam and subject. We prefer no link to an unverified one.</p>`}</div></section>
+ <section class="rounded-2xl bg-[#e6f5f1] p-5"><p class="flex items-center gap-2 text-sm font-extrabold">${ic("clock-3",16,"text-[#168b80]")} A faster, stickier study loop</p><ol class="mt-3 space-y-2 text-xs leading-5 text-slate-600"><li><b>10–25 min:</b> one concept video, at 1× speed.</li><li><b>2 min:</b> explain the core idea without notes.</li><li><b>15–25 min:</b> solve a small set of questions.</li><li><b>3 min:</b> note one mistake to revisit tomorrow.</li></ol><p class="mt-3 text-[10px] leading-4 text-slate-500">A shorter focused cycle often beats racing through long playlists. Adjust breaks to your needs.</p></section>
+ <section class="rounded-2xl border border-[#e1ebe8] bg-white p-5"><p class="text-sm font-extrabold">Keep the next task close</p><p class="mt-1 text-xs leading-5 text-slate-500">Use your roadmap to turn materials into a manageable daily goal.</p><a href="#roadmap" class="mt-3 inline-flex items-center gap-1 text-xs font-bold text-[#168b80] no-underline">Open roadmap ${ic("arrow-up-right",14)}</a></section></aside></section></div></main>`;
+}
+
+const esc=x=>String(x??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let rendering=false;
+function render(){
+ if(rendering)return;rendering=true;
+ try{const ae=document.activeElement;if(ae&&ae!==document.body&&ae.blur&&!ae.dataset.conf)ae.blur()}catch(e){}
+ const y=window.scrollY,r=route();
+ try{$("#app").innerHTML=r==="login"?login():r==="onboarding"?onboarding():r==="settings"?settings():r==="roadmap"?roadmap():r==="library"?library():dashboard();
+ if(window.lucide)lucide.createIcons();
+ if(r==="login")gsiRender();
+ window.scrollTo(0,y)}finally{rendering=false}
+}
+window.addEventListener("hashchange",()=>{render();window.scrollTo(0,0)});
+document.addEventListener("click",e=>{
+ const a=e.target.closest("[data-act]"),d=e.target.closest("[data-day]");
+ if(a){const k=a.dataset.act;
+  if(k==="theme"){setPref("theme",resolveTheme()==="dark"?"light":"dark");return}
+  if(k==="authmode"){keepEmail();UI.authMode=a.dataset.val;UI.authErr="";render();return}
+  if(k==="google"){UI.authErr=GOOGLE_CLIENT_ID?"Google sign-in couldn’t load on this page. Please use email instead.":"Google sign-in isn’t set up on this site yet. The site owner needs to add a Google client ID (see README). Please use email for now.";render();return}
+  if(k==="gmail"){keepEmail();UI.gmailOnly=true;UI.authErr="";render();return}
+  if(k==="anyemail"){keepEmail();UI.gmailOnly=false;UI.authErr="";render();return}
+  if(k==="authsubmit"){doAuth();return}
+  if(k==="signout"){session=null;try{localStorage.removeItem(SK)}catch(e){}state=SP.createDemoState();mem=null;applyPrefs();UI.authMode="signin";UI.authErr="";UI.confirmReset=false;location.hash="";render();window.scrollTo(0,0);return}
+  if(k==="askreset"){UI.confirmReset=true;render();return}
+  if(k==="cancelreset"){UI.confirmReset=false;render();return}
+  if(k==="resetall"){UI.confirmReset=false;state=SP.createDemoState();persist(state);applyPrefs();location.hash="";render();window.scrollTo(0,0);return}
+  if(k==="start"){const g=i=>document.getElementById(i),ex=g("ob-exam").value;if(!ex){UI.obErr="Please choose your exam or path.";render();return}
+   const exo=SP.examCatalog.find(e=>e.id===ex),t=g("ob-date").value,pr={...state.profile,displayName:g("ob-name").value.replace(/\s+/g," ").trim().slice(0,30),examId:ex,classLevel:exo?.classLevels?.[0]??"",targetDate:t||"",dailyMinutes:+g("ob-daily").value,subjectConfidence:Object.fromEntries(SP.subjectsForExam(ex).map(x=>[x.id,3])),onboarded:true};
+   UI.obErr="";UI.examId=null;location.hash="dashboard";apply(SP.rebuildDemoPlan({...state,profile:pr}));window.scrollTo(0,0);return}
+  if(k==="editname"){UI.editName=true;render();const n=$("#nameInput");if(n){n.focus();n.select()}return}
+  if(k==="cancelname"){UI.editName=false;render();return}
+  if(k==="savename"){const n=$("#nameInput");const v=(n?n.value:"").replace(/\s+/g," ").trim().slice(0,30);UI.editName=false;apply({...state,profile:{...state.profile,displayName:v}});return}
+  if(k==="settings")UI.showSettings=!UI.showSettings;
+  render()}
+ else if(d){const k=d.dataset.day,i=[...new Set(state.tasks.map(t=>t.date))].filter(x=>x>=today()).sort().indexOf(k);UI.openDays[k]=!(UI.openDays[k]??i===0);render()}
+});
+document.addEventListener("change",e=>{
+ const t=e.target;
+ if(t.dataset.task){toggle(t.dataset.task,t.checked);return}
+ if(t.dataset.profname!==undefined){apply({...state,profile:{...state.profile,displayName:t.value.replace(/\s+/g," ").trim().slice(0,30)}});return}
+ if(t.dataset.prefCheck){setPref(t.dataset.prefCheck,t.checked);return}
+ const rebuild=patch=>apply(SP.rebuildDemoPlan({...state,profile:{...state.profile,...patch}}));
+ if(t.dataset.set==="daily")rebuild({dailyMinutes:+t.value});
+ if(t.dataset.rest!==undefined){const q=new Set(state.profile.restDays||[]);t.checked?q.add(+t.dataset.rest):q.delete(+t.dataset.rest);rebuild({restDays:[...q]})}
+ if(t.dataset.set==="balance")rebuild({balanceByStrength:t.checked});
+ if(t.dataset.set==="target"&&t.value)rebuild({targetDate:t.value});
+ if(t.dataset.set==="exam"){const id=t.value,ex=SP.examCatalog.find(e=>e.id===id);UI.examId=null;rebuild({examId:id,classLevel:ex?.classLevels?.[0]??"",subjectConfidence:Object.fromEntries(SP.subjectsForExam(id).map(x=>[x.id,3]))})}
+ if(t.dataset.lib==="exam"){UI.examId=t.value;UI.subjectId=cbse.has(t.value)?"":(SP.subjectsForExam(t.value)[0]?.id||"");UI.topicId=null;render()}
+ if(t.dataset.lib==="subject"){UI.subjectId=t.value;UI.topicId=null;render()}
+ if(t.dataset.lib==="topic"){UI.topicId=t.value;render()}
+});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-pref]");if(!b)return;const k=b.dataset.pref;setPref(k,k==="textSize"?+b.dataset.val:b.dataset.val)});
+document.addEventListener("keydown",e=>{if(e.target.dataset&&e.target.dataset.auth!==undefined&&e.key==="Enter"){e.preventDefault();document.querySelector('[data-act="authsubmit"]').click();return}
+ if(e.target.dataset&&e.target.dataset.name!==undefined){if(e.key==="Enter")document.querySelector('[data-act="savename"]').click();if(e.key==="Escape")document.querySelector('[data-act="cancelname"]').click()}});
+document.addEventListener("input",e=>{const t=e.target;if(t.dataset.conf){state=SP.rebuildDemoPlan({...state,profile:{...state.profile,subjectConfidence:{...state.profile.subjectConfidence,[t.dataset.conf]:+t.value}}});persist(state);const y=scrollY;render();const n=document.querySelector(`[data-conf="${t.dataset.conf}"]`);if(n)n.focus()}});
+render();
+})();
+
+</script>
+</body></html>
