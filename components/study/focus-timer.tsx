@@ -1,13 +1,15 @@
 "use client";
 import { useEffect, useState } from "react";
+import { secondsLeft } from "@/lib/study/timer";
+import { useStored } from "@/lib/study/use-stored";
 
 export function FocusTimer({ onDone }: { onDone: () => void }) {
-  const [endsAt, setEndsAt] = useState<number | null>(null);
+  const [endsAt, setEndsAt] = useStored<number | null>("studypilot:endsAt", null);
   const [left, setLeft] = useState(25 * 60);
   useEffect(() => {
     if (endsAt === null) return;
     const id = setInterval(() => {
-      const seconds = Math.max(0, Math.round((endsAt - Date.now()) / 1000));
+      const seconds = secondsLeft(endsAt, Date.now());
       setLeft(seconds);
       if (seconds === 0) {
         clearInterval(id);
@@ -17,7 +19,7 @@ export function FocusTimer({ onDone }: { onDone: () => void }) {
       }
     }, 500);
     return () => clearInterval(id);
-  }, [endsAt, onDone]);
+  }, [endsAt, onDone, setEndsAt]);
   return (
     <section className="rounded-2xl border border-[#dce8e5] bg-white p-5">
       <h2 className="font-bold">Focus timer</h2>
