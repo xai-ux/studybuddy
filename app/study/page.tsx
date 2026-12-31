@@ -10,6 +10,7 @@ import { useStudyPilot } from "@/components/providers";
 import { weakTopics } from "@/lib/study/weak";
 import { mergeScores, scheduleWeak } from "@/lib/study/merge";
 import { logMinutes, type Minutes } from "@/lib/study/minutes";
+import { WeekChart } from "@/components/study/week-chart";
 import { toDay } from "@/lib/study/dates";
 import { review, type Topic } from "@/lib/study/reminders";
 import { useStored } from "@/lib/study/use-stored";
@@ -38,6 +39,7 @@ export default function StudyPage() {
         <Link href="/dashboard">← Dashboard</Link>
         <h1 className="mt-2 text-2xl font-bold">Study hub</h1>
       </header>
+      <WeekChart log={minutes} today={today} />
       <StreakCard days={days} today={today} />
       <FocusTimer onDone={finishFocus} />
       <RemindersCard topics={topics} today={today} onReview={(name, ok) => {
