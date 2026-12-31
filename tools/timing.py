@@ -15,3 +15,7 @@ def hours_available(days, per_day):
 
 def pomodoros(minutes, length=25):
     return -(-minutes // length)
+
+
+def format_minutes(minutes):
+    return f"{minutes // 60}h {minutes % 60:02d}m"
