@@ -11,3 +11,7 @@ def weeks_until(exam, today):
 
 def hours_available(days, per_day):
     return days * per_day
+
+
+def pomodoros(minutes, length=25):
+    return -(-minutes // length)
