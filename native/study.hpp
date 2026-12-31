@@ -22,3 +22,5 @@ inline double median(std::vector<double> v) {
 }
 
 inline int pomodoros(int minutes, int length = 25) { return (minutes + length - 1) / length; }
+
+inline int next_interval(int days, bool correct) { return correct ? std::max(days, 1) * 2 : 1; }
