@@ -13,7 +13,7 @@ import { logMinutes, type Minutes } from "@/lib/study/minutes";
 import { WeekChart } from "@/components/study/week-chart";
 import { goalPercent } from "@/lib/study/goal";
 import { toDay } from "@/lib/study/dates";
-import { review, type Topic } from "@/lib/study/reminders";
+import { removeTopic, review, type Topic } from "@/lib/study/reminders";
 import { useStored } from "@/lib/study/use-stored";
 
 export default function StudyPage() {
@@ -47,7 +47,7 @@ export default function StudyPage() {
       <RemindersCard topics={topics} today={today} onReview={(name, ok) => {
         setTopics((list) => list.map((t) => (t.name === name ? review(t, ok, today) : t)));
         markToday();
-      }} />
+      }} onRemove={(name) => setTopics((list) => removeTopic(list, name))} />
       <WeakReport topics={scored} />
       <button className="rounded-xl border p-3 text-sm font-semibold md:col-span-2" onClick={() => setTopics((list) => scheduleWeak(list, weakTopics(scored), today))}>Revise weak topics today</button>
       <div className="md:col-span-2">
