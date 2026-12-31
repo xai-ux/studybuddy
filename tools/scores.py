@@ -23,3 +23,7 @@ def weak_topics(marks, limit=40):
 
 def best_score(values):
     return max(values, default=0)
+
+
+def lowest_score(values):
+    return min(values, default=0)
