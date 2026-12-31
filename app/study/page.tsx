@@ -7,7 +7,8 @@ import { RemindersCard } from "@/components/study/reminders-card";
 import { StreakCard } from "@/components/study/streak-card";
 import { WeakReport } from "@/components/study/weak-report";
 import { useStudyPilot } from "@/components/providers";
-import { mergeScores } from "@/lib/study/merge";
+import { weakTopics } from "@/lib/study/weak";
+import { mergeScores, scheduleWeak } from "@/lib/study/merge";
 import { toDay } from "@/lib/study/dates";
 import { review, type Topic } from "@/lib/study/reminders";
 import { useStored } from "@/lib/study/use-stored";
@@ -38,6 +39,7 @@ export default function StudyPage() {
         markToday();
       }} />
       <WeakReport topics={scored} />
+      <button className="rounded-xl border p-3 text-sm font-semibold md:col-span-2" onClick={() => setTopics((list) => scheduleWeak(list, weakTopics(scored), today))}>Revise weak topics today</button>
       <div className="md:col-span-2">
         <AddTopic onAdd={(name, score) => setTopics((list) => [...list.filter((t) => t.name !== name), { name, score, gap: 1, due: today }])} />
       </div>
