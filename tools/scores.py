@@ -15,3 +15,7 @@ def grade(pct):
 
 def improvement(values):
     return values[-1] - values[0] if len(values) > 1 else 0
+
+
+def weak_topics(marks, limit=40):
+    return sorted(t for t, m in marks.items() if m < limit)
