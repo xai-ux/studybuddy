@@ -12,3 +12,7 @@ def review_dates(start, gaps=(1, 3, 7, 14)):
 
 def is_due(due, today):
     return due <= today
+
+
+def due_topics(schedule, today):
+    return sorted(t for t, d in schedule.items() if is_due(d, today))
