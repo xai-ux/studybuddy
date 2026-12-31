@@ -9,3 +9,5 @@ export function review(topic: Topic, remembered: boolean, today: string): Topic 
 }
 
 export const dueTopics = (topics: Topic[], today: string) => topics.filter((t) => t.due <= today);
+
+export const removeTopic = (topics: Topic[], name: string) => topics.filter((t) => t.name !== name);
