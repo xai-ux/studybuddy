@@ -20,3 +20,5 @@ inline double median(std::vector<double> v) {
     const auto n = v.size();
     return (v[n / 2] + v[(n - 1) / 2]) / 2;
 }
+
+inline int pomodoros(int minutes, int length = 25) { return (minutes + length - 1) / length; }
