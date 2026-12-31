@@ -9,6 +9,7 @@ import { WeakReport } from "@/components/study/weak-report";
 import { useStudyPilot } from "@/components/providers";
 import { weakTopics } from "@/lib/study/weak";
 import { mergeScores, scheduleWeak } from "@/lib/study/merge";
+import { logMinutes, type Minutes } from "@/lib/study/minutes";
 import { toDay } from "@/lib/study/dates";
 import { review, type Topic } from "@/lib/study/reminders";
 import { useStored } from "@/lib/study/use-stored";
@@ -16,6 +17,7 @@ import { useStored } from "@/lib/study/use-stored";
 export default function StudyPage() {
   const [topics, setTopics] = useStored<Topic[]>("studypilot:topics", []);
   const [days, setDays] = useStored<string[]>("studypilot:days", []);
+  const [minutes, setMinutes] = useStored<Minutes>("studypilot:minutes", {});
   const [today, setToday] = useState("");
   useEffect(() => setToday(toDay(new Date())), []);
   const markToday = useCallback(() => {
@@ -24,6 +26,10 @@ export default function StudyPage() {
     setDays((list) => (list.includes(day) ? list : [...list, day]));
   }, [setDays]);
   const { state } = useStudyPilot();
+  const finishFocus = useCallback(() => {
+    markToday();
+    setMinutes((log) => logMinutes(log, toDay(new Date()), 25));
+  }, [markToday, setMinutes]);
   if (!today) return null;
   const scored = mergeScores(topics, state?.topicScores ?? [], today);
   return (
@@ -33,7 +39,7 @@ export default function StudyPage() {
         <h1 className="mt-2 text-2xl font-bold">Study hub</h1>
       </header>
       <StreakCard days={days} today={today} />
-      <FocusTimer onDone={markToday} />
+      <FocusTimer onDone={finishFocus} />
       <RemindersCard topics={topics} today={today} onReview={(name, ok) => {
         setTopics((list) => list.map((t) => (t.name === name ? review(t, ok, today) : t)));
         markToday();
