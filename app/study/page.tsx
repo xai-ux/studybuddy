@@ -1,0 +1,42 @@
+"use client";
+import Link from "next/link";
+import { useCallback, useEffect, useState } from "react";
+import { AddTopic } from "@/components/study/add-topic";
+import { FocusTimer } from "@/components/study/focus-timer";
+import { RemindersCard } from "@/components/study/reminders-card";
+import { StreakCard } from "@/components/study/streak-card";
+import { WeakReport } from "@/components/study/weak-report";
+import { toDay } from "@/lib/study/dates";
+import { review, type Topic } from "@/lib/study/reminders";
+import { useStored } from "@/lib/study/use-stored";
+
+export default function StudyPage() {
+  const [topics, setTopics] = useStored<Topic[]>("studypilot:topics", []);
+  const [days, setDays] = useStored<string[]>("studypilot:days", []);
+  const [today, setToday] = useState("");
+  useEffect(() => setToday(toDay(new Date())), []);
+  const markToday = useCallback(() => {
+    const day = toDay(new Date());
+    setToday(day);
+    setDays((list) => (list.includes(day) ? list : [...list, day]));
+  }, [setDays]);
+  if (!today) return null;
+  return (
+    <main className="mx-auto grid max-w-4xl gap-4 bg-[#f3f7f6] p-5 text-[#102b32] md:grid-cols-2">
+      <header className="md:col-span-2">
+        <Link href="/dashboard">← Dashboard</Link>
+        <h1 className="mt-2 text-2xl font-bold">Study hub</h1>
+      </header>
+      <StreakCard days={days} today={today} />
+      <FocusTimer onDone={markToday} />
+      <RemindersCard topics={topics} today={today} onReview={(name, ok) => {
+        setTopics((list) => list.map((t) => (t.name === name ? review(t, ok, today) : t)));
+        markToday();
+      }} />
+      <WeakReport topics={topics} />
+      <div className="md:col-span-2">
+        <AddTopic onAdd={(name, score) => setTopics((list) => [...list.filter((t) => t.name !== name), { name, score, gap: 1, due: today }])} />
+      </div>
+    </main>
+  );
+}
