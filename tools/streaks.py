@@ -7,3 +7,12 @@ def longest_streak(flags):
         run = run + 1 if f else 0
         best = max(best, run)
     return best
+
+
+def current_streak(flags):
+    run = 0
+    for f in reversed(flags):
+        if not f:
+            break
+        run += 1
+    return run
