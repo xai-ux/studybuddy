@@ -69,3 +69,7 @@ The repository also contains scoring, roadmap, persistence, AI, YouTube, Telegra
 - `lib/`: full supported CBSE chapter catalog, video filtering, deterministic learning logic, fixtures and server integration modules.
 - `supabase/`: SQL schema, row-level security, and demo seed.
 - `docs/`: verified resources, official CBSE syllabus sources and API inventory.
+
+## Study hub
+
+Open `/study` for streaks, a focus timer, revision reminders and a weak topic report. Data stays in your browser.
