@@ -11,3 +11,10 @@ export function mergeScores(topics: Topic[], scored: Scored[], today: string): T
   }
   return [...byName.values()];
 }
+
+export function scheduleWeak(topics: Topic[], weak: Topic[], today: string): Topic[] {
+  const scheduled = new Set(topics.filter((t) => t.due !== "9999-12-31").map((t) => t.name));
+  const added = weak.filter((t) => !scheduled.has(t.name)).map((t) => ({ ...t, due: today, gap: 1 }));
+  const names = new Set(added.map((t) => t.name));
+  return [...topics.filter((t) => !names.has(t.name)), ...added];
+}
