@@ -10,3 +10,7 @@ coverage/
 
 # TypeScript build metadata
 *.tsbuildinfo
+
+
+build/
+__pycache__/
