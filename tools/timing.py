@@ -19,3 +19,7 @@ def pomodoros(minutes, length=25):
 
 def format_minutes(minutes):
     return f"{minutes // 60}h {minutes % 60:02d}m"
+
+
+def minutes_per_topic(total, topics):
+    return total // topics if topics else 0
