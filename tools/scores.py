@@ -19,3 +19,7 @@ def improvement(values):
 
 def weak_topics(marks, limit=40):
     return sorted(t for t, m in marks.items() if m < limit)
+
+
+def best_score(values):
+    return max(values, default=0)
