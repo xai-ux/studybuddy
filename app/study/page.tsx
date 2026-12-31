@@ -6,6 +6,8 @@ import { FocusTimer } from "@/components/study/focus-timer";
 import { RemindersCard } from "@/components/study/reminders-card";
 import { StreakCard } from "@/components/study/streak-card";
 import { WeakReport } from "@/components/study/weak-report";
+import { useStudyPilot } from "@/components/providers";
+import { mergeScores } from "@/lib/study/merge";
 import { toDay } from "@/lib/study/dates";
 import { review, type Topic } from "@/lib/study/reminders";
 import { useStored } from "@/lib/study/use-stored";
@@ -20,7 +22,9 @@ export default function StudyPage() {
     setToday(day);
     setDays((list) => (list.includes(day) ? list : [...list, day]));
   }, [setDays]);
+  const { state } = useStudyPilot();
   if (!today) return null;
+  const scored = mergeScores(topics, state?.topicScores ?? [], today);
   return (
     <main className="mx-auto grid max-w-4xl gap-4 bg-[#f3f7f6] p-5 text-[#102b32] md:grid-cols-2">
       <header className="md:col-span-2">
@@ -33,7 +37,7 @@ export default function StudyPage() {
         setTopics((list) => list.map((t) => (t.name === name ? review(t, ok, today) : t)));
         markToday();
       }} />
-      <WeakReport topics={topics} />
+      <WeakReport topics={scored} />
       <div className="md:col-span-2">
         <AddTopic onAdd={(name, score) => setTopics((list) => [...list.filter((t) => t.name !== name), { name, score, gap: 1, due: today }])} />
       </div>
