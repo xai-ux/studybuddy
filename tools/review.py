@@ -16,3 +16,7 @@ def is_due(due, today):
 
 def due_topics(schedule, today):
     return sorted(t for t, d in schedule.items() if is_due(d, today))
+
+
+def overdue_days(due, today):
+    return max((today - due).days, 0)
