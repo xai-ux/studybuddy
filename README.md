@@ -73,3 +73,5 @@ The repository also contains scoring, roadmap, persistence, AI, YouTube, Telegra
 ## Study hub
 
 Open `/study` for streaks, a focus timer, revision reminders and a weak topic report. Data stays in your browser.
+
+The hub also uses your test scores, charts weekly focus time and exports it as CSV.
