@@ -7,3 +7,7 @@ def days_until(exam, today):
 
 def weeks_until(exam, today):
     return days_until(exam, today) // 7
+
+
+def hours_available(days, per_day):
+    return days * per_day
