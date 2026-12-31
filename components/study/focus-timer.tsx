@@ -27,6 +27,7 @@ export function FocusTimer({ onDone }: { onDone: () => void }) {
       <button className="rounded-xl border border-[#cfe0dc] px-3 py-1.5 text-sm font-semibold" onClick={() => setEndsAt(endsAt === null ? Date.now() + left * 1000 : null)}>
         {endsAt === null ? "Start" : "Pause"}
       </button>
+      <button className="ml-2 rounded-xl border px-3 py-1.5 text-sm" onClick={() => { setEndsAt(null); setLeft(25 * 60); }}>Reset</button>
     </section>
   );
 }
