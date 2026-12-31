@@ -12,6 +12,7 @@ import { mergeScores, scheduleWeak } from "@/lib/study/merge";
 import { logMinutes, type Minutes } from "@/lib/study/minutes";
 import { WeekChart } from "@/components/study/week-chart";
 import { goalPercent } from "@/lib/study/goal";
+import { minutesCsv } from "@/lib/study/csv";
 import { toDay } from "@/lib/study/dates";
 import { removeTopic, review, type Topic } from "@/lib/study/reminders";
 import { useStored } from "@/lib/study/use-stored";
@@ -42,6 +43,7 @@ export default function StudyPage() {
         <p className="text-sm">{goalPercent(minutes[today] ?? 0, state?.profile.dailyMinutes ?? 120)}% of today’s goal</p>
       </header>
       <WeekChart log={minutes} today={today} />
+      <a className="text-sm underline md:col-span-2" download="focus-history.csv" href={`data:text/csv;charset=utf-8,${encodeURIComponent(minutesCsv(minutes))}`}>Download focus history</a>
       <StreakCard days={days} today={today} />
       <FocusTimer onDone={finishFocus} />
       <RemindersCard topics={topics} today={today} onReview={(name, ok) => {
