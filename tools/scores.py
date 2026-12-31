@@ -27,3 +27,7 @@ def best_score(values):
 
 def lowest_score(values):
     return min(values, default=0)
+
+
+def marks_needed(current, target):
+    return max(target - current, 0)
