@@ -12,3 +12,7 @@ def priority(weightage, mastery):
 
 def rank_topics(topics):
     return sorted(topics, key=lambda t: priority(t[1], t[2]), reverse=True)
+
+
+def split_days(items, days):
+    return [items[i::days] for i in range(days)]
