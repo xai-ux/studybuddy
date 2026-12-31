@@ -8,3 +8,7 @@ def share_minutes(weights, total):
 
 def priority(weightage, mastery):
     return weightage * (1 - mastery)
+
+
+def rank_topics(topics):
+    return sorted(topics, key=lambda t: priority(t[1], t[2]), reverse=True)
