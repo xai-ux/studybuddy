@@ -11,3 +11,7 @@ def average(values):
 
 def grade(pct):
     return "A" if pct >= 80 else "B" if pct >= 60 else "C" if pct >= 40 else "D"
+
+
+def improvement(values):
+    return values[-1] - values[0] if len(values) > 1 else 0
