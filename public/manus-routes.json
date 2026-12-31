@@ -1,0 +1,24 @@
+{
+  "routes": [
+    {
+      "path": "/",
+      "title": "StudyPilot"
+    },
+    {
+      "path": "/onboarding",
+      "title": "Student onboarding"
+    },
+    {
+      "path": "/dashboard",
+      "title": "Study dashboard"
+    },
+    {
+      "path": "/roadmap",
+      "title": "Study roadmap"
+    },
+    {
+      "path": "/resources",
+      "title": "Study library"
+    }
+  ]
+}
