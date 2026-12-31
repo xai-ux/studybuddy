@@ -7,3 +7,5 @@ export function review(topic: Topic, remembered: boolean, today: string): Topic 
   const gap = remembered ? GAPS[Math.min(GAPS.indexOf(topic.gap) + 1, GAPS.length - 1)] : GAPS[0];
   return { ...topic, gap, due: addDays(today, gap) };
 }
+
+export const dueTopics = (topics: Topic[], today: string) => topics.filter((t) => t.due <= today);
