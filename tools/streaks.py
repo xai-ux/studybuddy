@@ -16,3 +16,7 @@ def current_streak(flags):
             break
         run += 1
     return run
+
+
+def consistency(flags):
+    return sum(map(bool, flags)) / len(flags) if flags else 0.0
