@@ -16,3 +16,7 @@ def rank_topics(topics):
 
 def split_days(items, days):
     return [items[i::days] for i in range(days)]
+
+
+def total_weight(topics):
+    return sum(t[1] for t in topics)
